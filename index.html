@@ -159,8 +159,14 @@
     .action:active { transform:scale(.975); }
     .whatsapp { background:linear-gradient(135deg,#1dbd70,#20d17b); color:#061b11; }
     .telegram { background:linear-gradient(135deg,#168bc3,#32a9df); }
-    .secondary { background:linear-gradient(135deg,rgba(83,67,112,.94),rgba(45,39,62,.96)); }
+    .secondary { background:linear-gradient(145deg,#25252b 0%,#09090d 48%,#1d1d24 100%); border:1px solid rgba(255,255,255,.28); color:#fff; box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -8px 18px rgba(0,0,0,.35); }
     .appointment { background:linear-gradient(135deg,#9d315f,#c44e7d); }
+    .secondary::before { content:""; position:absolute; inset:1px; border-radius:inherit; pointer-events:none; background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(255,255,255,.06)); }
+    .avatar-ring { animation:avatarGlow 3.6s ease-in-out infinite; }
+    .profile-card { animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both, cardFloat 8s ease-in-out 1s infinite; }
+    .profile-card::after { content:""; position:absolute; inset:-45% auto -45% -70%; width:38%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent); animation:cardShimmer 9s ease-in-out infinite; }
+    .verified-badge { filter:drop-shadow(0 0 7px rgba(22,140,240,.55)); }
+    .verified-badge svg path:first-child { fill:#168cf0; }
     .location-line { margin:22px 0 0; color:#e6dff0; font-size:.92rem; }
     .section {
       width:min(100%, 900px); margin:30px auto 0;
@@ -257,6 +263,18 @@
     .price { padding-top:12px; margin-top:12px; border-top:1px solid var(--line); text-align:center; color:#63e6a0; font-weight:800; }
     .modal-actions { display:grid; gap:10px; margin-top:14px; }
     .modal-actions .action { min-height:49px; font-size:.9rem; }
+    .booking-form { display:grid; gap:11px; margin-top:15px; }
+    .booking-form label { display:grid; gap:6px; color:#dcd6e7; font-size:.82rem; font-weight:700; }
+    .booking-form input, .booking-form select { width:100%; min-height:45px; padding:10px 12px; border:1px solid rgba(255,255,255,.17); border-radius:11px; background:#0d0c13; color:#fff; font:inherit; }
+    .agreement-row { display:flex; align-items:flex-start; gap:10px; margin:15px 0 4px; color:#e8e2ef; font-size:.86rem; line-height:1.45; }
+    .agreement-row input { margin-top:3px; accent-color:#168cf0; }
+    .invoice { margin-top:14px; padding:16px; border:1px solid rgba(255,255,255,.17); border-radius:15px; background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(0,0,0,.24)); }
+    .invoice-title { display:flex; justify-content:space-between; gap:8px; align-items:center; padding-bottom:10px; border-bottom:1px dashed rgba(255,255,255,.2); font-weight:800; }
+    .invoice-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; color:#ddd7e6; font-size:.86rem; }
+    .invoice-row strong { color:#fff; text-align:right; }
+    .invoice-total { border-top:1px solid rgba(255,255,255,.18); margin-top:5px; padding-top:12px; }
+    .invoice-total strong { color:#6be6a2; font-size:1.08rem; }
+    .file-help { color:#bdb5ca; font-size:.76rem; line-height:1.45; margin:3px 0 0; }
     .code-row { display:flex; gap:8px; margin-top:10px; }
     .code-row input {
       min-width:0; flex:1; padding:11px 12px; border-radius:11px;
@@ -279,6 +297,9 @@
     @keyframes dotPulse { 50% {opacity:.5;box-shadow:0 0 5px #a78bfa} }
     @keyframes softPulse { 0%,100% {box-shadow:0 9px 24px rgba(0,0,0,.25)} 50% {box-shadow:0 11px 29px rgba(167,139,250,.14),0 9px 24px rgba(0,0,0,.25)} }
     @keyframes shine { 0%,65% {left:-70%} 100% {left:140%} }
+    @keyframes avatarGlow { 0%,100% { box-shadow:0 0 0 6px rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.42),0 0 13px rgba(167,139,250,.28) } 50% { box-shadow:0 0 0 7px rgba(255,255,255,.06),0 12px 36px rgba(0,0,0,.48),0 0 25px rgba(167,139,250,.58) } }
+    @keyframes cardFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-3px) } }
+    @keyframes cardShimmer { 0%,72% { left:-70% } 100% { left:145% } }
 
     @media (max-width:640px) {
       .page { width:min(100% - 24px, 560px); padding:18px 0 54px; }
@@ -332,7 +353,7 @@
         </span>
       </div>
       <p class="subtitle">Creadora independiente · Lima, Perú</p>
-      <p class="intro">Bienvenido/a a mi espacio. Explora la galería y escríbeme por un canal privado para consultar disponibilidad, contenido y condiciones.</p>
+      <p class="intro">Servicio privado a domicilio y contenido personalizado. Escríbeme para consultar mi disponibilidad, conocer las opciones y coordinar los detalles por un canal privado.</p>
 
       <div class="button-stack">
         <a class="action whatsapp" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20vi%20tu%20perfil%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" data-music>
@@ -342,7 +363,7 @@
           <span>Telegram</span>
         </a>
         <button class="action secondary" type="button" id="openCatalog">Ver galería 📸</button>
-        <button class="action appointment" type="button" id="openAppointment">Consultar / separar cita ✦</button>
+        <button class="action appointment" type="button" id="openAppointment">Servicio / separar cita ✦</button>
       </div>
       <p class="location-line">📍 Miraflores · Frente al Parque Kennedy</p>
     </section>
@@ -404,17 +425,57 @@
   <div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
     <div class="modal">
       <button class="close" type="button" data-close="appointmentModal" aria-label="Cerrar">×</button>
-      <h2 id="appointmentTitle">Información y disponibilidad</h2>
+      <h2 id="appointmentTitle">Servicio privado · Información</h2>
       <div class="modal-copy">
-        <p>Hola, gracias por tu interés. Escríbeme para consultar disponibilidad, condiciones, modalidad y detalles antes de confirmar una reserva.</p>
-        <p><strong>Reserva:</strong> el adelanto indicado para separar una cita es de S/ 50, sujeto a confirmación previa.</p>
+        <p>Hola bebé ✨ Tengo 21 años y soy privada A1 🥂 Cuento con departamento propio frente al Parque Kennedy, Miraflores 📍 y también realizo salidas a domicilio.</p>
+        <ul class="service-list">
+          <li>• 30 min: <strong>S/ 90</strong> ⏱️</li>
+          <li>• 1 hora: <strong>S/ 160</strong> 💸</li>
+          <li>• Detalles del servicio: se coordinan de forma privada y consensuada al consultar disponibilidad.</li>
+        </ul>
+        <p><strong>Reserva:</strong> para solicitar una cita se indica un adelanto de S/ 50. El saldo restante se paga en persona al momento de la cita, una vez confirmadas las condiciones.</p>
       </div>
-      <div class="price">Consulta las condiciones antes de transferir.</div>
+      <label class="agreement-row"><input type="checkbox" id="appointmentAgreement"><span>Estoy de acuerdo, deseo agendar mi cita.</span></label>
       <div class="modal-actions">
-        <button class="action" style="background:#742284" type="button" id="payAppointment">Copiar número de Yape</button>
+        <button class="action secondary" type="button" id="continueBooking" disabled>Estoy de acuerdo · Continuar</button>
+        <button class="action" style="background:#742284" type="button" id="payAppointment">Copiar número de Yape · Adelanto S/ 50</button>
         <button class="action secondary" type="button" id="showLocation">Ver información de ubicación 📍</button>
-        <a class="action whatsapp" id="appointmentWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Consultar y coordinar por WhatsApp</a>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="modal">
+      <button class="close" type="button" data-close="paymentModal" aria-label="Cerrar">×</button>
+      <h2 id="paymentTitle">Resumen de reserva</h2>
+      <p class="modal-copy">Completa el horario solicitado. La reserva queda pendiente hasta confirmar disponibilidad y verificar el adelanto.</p>
+      <form class="booking-form" id="bookingForm">
+        <label>Duración
+          <select id="bookingDuration" required>
+            <option value="30">30 minutos · S/ 90</option>
+            <option value="60">1 hora · S/ 160</option>
+          </select>
+        </label>
+        <label>Fecha solicitada
+          <input id="bookingDate" type="date" required>
+        </label>
+        <label>Hora solicitada
+          <input id="bookingTime" type="time" required>
+        </label>
+      </form>
+      <div class="invoice" aria-live="polite">
+        <div class="invoice-title"><span>DETALLE DE RESERVA</span><span>PREVIA</span></div>
+        <div class="invoice-row"><span>Servicio</span><strong id="invoiceService">30 minutos</strong></div>
+        <div class="invoice-row"><span>Importe total</span><strong id="invoiceTotal">S/ 90.00</strong></div>
+        <div class="invoice-row"><span>Adelanto para solicitar</span><strong>S/ 50.00</strong></div>
+        <div class="invoice-row"><span>Saldo restante en persona</span><strong id="invoiceBalance">S/ 40.00</strong></div>
+        <div class="invoice-row invoice-total"><span>Pago inicial por Yape</span><strong>S/ 50.00</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button class="action" style="background:#742284" type="button" id="copyYapeBooking">Copiar Yape · S/ 50</button>
+        <a class="action whatsapp" id="sendBookingWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Enviar datos y comprobante por WhatsApp</a>
+      </div>
+      <p class="file-help">Al abrir WhatsApp, adjunta manualmente la captura o foto de tu comprobante. Este formulario no puede adjuntar archivos automáticamente. Este resumen es informativo, no una factura tributaria ni confirmación de reserva.</p>
     </div>
   </div>
 
@@ -656,10 +717,53 @@
     $("closeCatalog").addEventListener("click", closeCatalog);
     $("drawerBackdrop").addEventListener("click", closeCatalog);
     $("openAppointment").addEventListener("click", () => {
-      $("appointmentWhatsApp").href =
-        `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola Valeria, quisiera consultar disponibilidad, condiciones y cómo separar una cita.")}`;
+      $("appointmentAgreement").checked = false;
+      $("continueBooking").disabled = true;
       openModal("appointmentModal");
       playMusic();
+    });
+    $("appointmentAgreement").addEventListener("change", (event) => {
+      $("continueBooking").disabled = !event.target.checked;
+    });
+    $("continueBooking").addEventListener("click", () => {
+      if (!$("appointmentAgreement").checked) return;
+      closeModal("appointmentModal");
+      const dateInput = $("bookingDate");
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      dateInput.min = localDate;
+      if (!dateInput.value) dateInput.value = localDate;
+      updateBookingSummary();
+      openModal("paymentModal");
+    });
+    function updateBookingSummary() {
+      const duration = $("bookingDuration").value;
+      const total = duration === "60" ? 160 : 90;
+      const balance = total - CONFIG.appointmentDeposit;
+      $("invoiceService").textContent = duration === "60" ? "1 hora" : "30 minutos";
+      $("invoiceTotal").textContent = `S/ ${total.toFixed(2)}`;
+      $("invoiceBalance").textContent = `S/ ${balance.toFixed(2)}`;
+      const date = $("bookingDate").value;
+      const time = $("bookingTime").value;
+      const message = `Hola Valeria. Quiero solicitar una reserva.\nDuración: ${duration === "60" ? "1 hora" : "30 minutos"}.\nFecha solicitada: ${date || "Por confirmar"}.\nHora solicitada: ${time || "Por confirmar"}.\nTotal indicado: S/ ${total}.\nAdelanto: S/ 50 por Yape.\nSaldo restante: S/ ${balance}, a pagar en persona.\nAdjunto mi comprobante para que puedas verificarlo y llamarme. ¿Me confirmas disponibilidad, por favor?`;
+      $("sendBookingWhatsApp").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+    }
+    ["bookingDuration", "bookingDate", "bookingTime"].forEach(id => {
+      $(id).addEventListener("change", updateBookingSummary);
+      $(id).addEventListener("input", updateBookingSummary);
+    });
+    $("copyYapeBooking").addEventListener("click", () =>
+      copyText(CONFIG.yapeNumber, `Yape: ${CONFIG.yapeNumber} · Titular: ${CONFIG.yapeHolder} · Adelanto: S/ 50`)
+    );
+    $("sendBookingWhatsApp").addEventListener("click", (event) => {
+      const date = $("bookingDate").value;
+      const time = $("bookingTime").value;
+      if (!date || !time) {
+        event.preventDefault();
+        showToast("Completa la fecha y la hora solicitadas antes de continuar.");
+        return;
+      }
+      updateBookingSummary();
     });
     $("showLocation").addEventListener("click", () => {
       closeModal("appointmentModal");
