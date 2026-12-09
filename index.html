@@ -17,8 +17,8 @@
     :root {
       color-scheme: dark;
       --bg: #090910;
-      --panel: rgba(20, 20, 30, .76);
-      --panel-strong: rgba(15, 15, 23, .94);
+      --panel: rgba(20, 20, 30, .56);
+      --panel-strong: rgba(15, 15, 23, .72);
       --line: rgba(255,255,255,.13);
       --text: #f7f5fb;
       --muted: #b9b5c7;
@@ -97,7 +97,7 @@
       text-align: center;
       border: 1px solid rgba(255,255,255,.17);
       border-radius: 30px;
-      background: linear-gradient(145deg, rgba(35,32,48,.86), rgba(17,17,26,.84));
+      background: linear-gradient(145deg, rgba(35,32,48,.62), rgba(17,17,26,.58));
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -171,7 +171,7 @@
     .section {
       width:min(100%, 900px); margin:30px auto 0;
       border:1px solid var(--line); border-radius:22px;
-      background:rgba(13,13,21,.62); box-shadow:0 15px 45px rgba(0,0,0,.22);
+      background:rgba(13,13,21,.46); box-shadow:0 15px 45px rgba(0,0,0,.22);
       padding:20px;
       backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     }
@@ -205,7 +205,7 @@
       display:grid; grid-template-columns:42px 1fr; gap:11px;
       padding:12px 14px; border-radius:17px;
       border:1px solid rgba(255,255,255,.17);
-      background:rgba(19,18,27,.94); box-shadow:0 14px 42px rgba(0,0,0,.5);
+      background:rgba(19,18,27,.72); box-shadow:0 14px 42px rgba(0,0,0,.5);
       backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
       opacity:0; transform:translateY(14px) scale(.98); pointer-events:none;
       transition:opacity .35s ease, transform .35s ease;
@@ -226,7 +226,8 @@
     .drawer {
       position:fixed; z-index:110; top:0; right:0; height:100dvh;
       width:min(440px,100%); display:flex; flex-direction:column;
-      background:rgba(15,14,22,.98); border-left:1px solid var(--line);
+      background:rgba(15,14,22,.82); border-left:1px solid var(--line);
+      backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
       box-shadow:-20px 0 60px rgba(0,0,0,.45);
       transform:translateX(102%); transition:transform .32s cubic-bezier(.2,.8,.2,1);
     }
@@ -242,11 +243,13 @@
     .modal {
       position:relative; width:min(100%,440px); max-height:min(92dvh,850px); overflow:auto;
       padding:22px; border-radius:23px; border:1px solid rgba(255,255,255,.18);
-      background:linear-gradient(145deg,rgba(31,28,42,.98),rgba(13,13,20,.99));
-      box-shadow:0 25px 80px rgba(0,0,0,.65);
-      transform:translateY(12px) scale(.985); transition:transform .25s ease;
+      background:linear-gradient(145deg,rgba(43,38,58,.78),rgba(13,13,20,.76));
+      box-shadow:0 25px 80px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter:blur(26px) saturate(145%); -webkit-backdrop-filter:blur(26px) saturate(145%);
+      transform:translateY(28px) scale(.94); opacity:.72;
+      transition:transform .42s cubic-bezier(.18,.89,.32,1.28), opacity .32s ease;
     }
-    .modal-backdrop.open .modal { transform:translateY(0) scale(1); }
+    .modal-backdrop.open .modal { transform:translateY(0) scale(1); opacity:1; }
     .modal .close { position:sticky; float:right; top:0; margin:-7px -7px 5px 8px; }
     .modal h2 { margin:5px 0 13px; font-size:1.18rem; text-align:center; color:var(--gold); }
     .modal-copy { color:#eeeaf4; line-height:1.6; font-size:.92rem; }
@@ -300,6 +303,15 @@
     @keyframes avatarGlow { 0%,100% { box-shadow:0 0 0 6px rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.42),0 0 13px rgba(167,139,250,.28) } 50% { box-shadow:0 0 0 7px rgba(255,255,255,.06),0 12px 36px rgba(0,0,0,.48),0 0 25px rgba(167,139,250,.58) } }
     @keyframes cardFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-3px) } }
     @keyframes cardShimmer { 0%,72% { left:-70% } 100% { left:145% } }
+    @keyframes actionFloat { 0%,100% { transform:translateY(0) } 45% { transform:translateY(-2px) } 65% { transform:translateY(1px) } }
+    @keyframes actionGlow { 0%,100% { box-shadow:0 8px 22px rgba(0,0,0,.30),0 0 0 rgba(167,139,250,0) } 50% { box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 20px rgba(167,139,250,.24) } }
+    @keyframes modalAura { 0%,100% { box-shadow:0 25px 80px rgba(0,0,0,.62),0 0 18px rgba(167,139,250,.08),inset 0 1px 0 rgba(255,255,255,.10) } 50% { box-shadow:0 28px 88px rgba(0,0,0,.66),0 0 32px rgba(167,139,250,.20),inset 0 1px 0 rgba(255,255,255,.15) } }
+    @keyframes avatarRingShine { 0%,100% { filter:brightness(1) } 50% { filter:brightness(1.22) } }
+    .action { animation:softPulse 3.8s ease-in-out infinite, actionFloat 5.2s ease-in-out infinite, actionGlow 4.6s ease-in-out infinite; }
+    .modal { animation:modalAura 5.5s ease-in-out infinite; }
+    .avatar-ring { animation:avatarGlow 3.6s ease-in-out infinite, avatarRingShine 4.2s ease-in-out infinite; }
+    .profile-card { background:linear-gradient(145deg,rgba(35,32,48,.58),rgba(17,17,26,.54)); }
+    .section { background:rgba(13,13,21,.40); }
 
     @media (max-width:640px) {
       .page { width:min(100% - 24px, 560px); padding:18px 0 54px; }
@@ -416,7 +428,7 @@
       </div>
       <div class="modal-copy">El acceso se confirma después de revisar el comprobante. No compartas códigos ni datos personales con terceros.</div>
       <div class="modal-actions">
-        <button class="action" style="background:#742284" type="button" id="payContent">Consultar pago por Yape · S/ 35</button>
+        <button class="action" style="background:#742284" type="button" id="payContent">Abrir Yape · Pago S/ 35</button>
         <a class="action whatsapp" id="photoWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
       </div>
     </div>
@@ -438,7 +450,7 @@
       <label class="agreement-row"><input type="checkbox" id="appointmentAgreement"><span>Estoy de acuerdo, deseo agendar mi cita.</span></label>
       <div class="modal-actions">
         <button class="action secondary" type="button" id="continueBooking" disabled>Estoy de acuerdo · Continuar</button>
-        <button class="action" style="background:#742284" type="button" id="payAppointment">Copiar número de Yape · Adelanto S/ 50</button>
+        <button class="action" style="background:#742284" type="button" id="payAppointment">Abrir Yape · Adelanto S/ 50</button>
         <button class="action secondary" type="button" id="showLocation">Ver información de ubicación 📍</button>
       </div>
     </div>
@@ -472,7 +484,7 @@
         <div class="invoice-row invoice-total"><span>Pago inicial por Yape</span><strong>S/ 50.00</strong></div>
       </div>
       <div class="modal-actions">
-        <button class="action" style="background:#742284" type="button" id="copyYapeBooking">Copiar Yape · S/ 50</button>
+        <button class="action" style="background:#742284" type="button" id="copyYapeBooking">Abrir Yape · Adelanto S/ 50</button>
         <a class="action whatsapp" id="sendBookingWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Enviar datos y comprobante por WhatsApp</a>
       </div>
       <p class="file-help">Al abrir WhatsApp, adjunta manualmente la captura o foto de tu comprobante. Este formulario no puede adjuntar archivos automáticamente. Este resumen es informativo, no una factura tributaria ni confirmación de reserva.</p>
@@ -682,6 +694,36 @@
       }
     }
 
+    // Abre la aplicación instalada en Android. El número queda copiado para pegarlo en Yape.
+    // Yape no publica un enlace web genérico para iniciar una transferencia personal con importe precargado.
+    function abrirYape(monto, concepto) {
+      const numero = CONFIG.yapeNumber;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(numero).catch(() => {});
+        } else {
+          const field = document.createElement("textarea");
+          field.value = numero;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          document.execCommand("copy");
+          field.remove();
+        }
+      } catch (_) {}
+
+      const esAndroid = /Android/i.test(navigator.userAgent);
+      if (esAndroid) {
+        showToast(`Abriendo Yape. Número ${numero} copiado · ${concepto}: S/ ${monto}`);
+        // Intent explícito al paquete oficial publicado en Google Play; no redirige a Play Store.
+        window.location.href = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bcp.innovacxion.yapeapp;end";
+      } else {
+        showToast(`Número Yape copiado: ${numero}. Abre Yape en tu teléfono para pagar S/ ${monto}.`);
+      }
+    }
+
     function playMusic() {
       const audio = $("backgroundAudio");
       if (!audio || !audio.paused) return;
@@ -752,9 +794,7 @@
       $(id).addEventListener("change", updateBookingSummary);
       $(id).addEventListener("input", updateBookingSummary);
     });
-    $("copyYapeBooking").addEventListener("click", () =>
-      copyText(CONFIG.yapeNumber, `Yape: ${CONFIG.yapeNumber} · Titular: ${CONFIG.yapeHolder} · Adelanto: S/ 50`)
-    );
+    $("copyYapeBooking").addEventListener("click", () => abrirYape(50, "Adelanto de reserva"));
     $("sendBookingWhatsApp").addEventListener("click", (event) => {
       const date = $("bookingDate").value;
       const time = $("bookingTime").value;
@@ -769,12 +809,8 @@
       closeModal("appointmentModal");
       openModal("locationModal");
     });
-    $("payContent").addEventListener("click", () =>
-      copyText(CONFIG.yapeNumber, `Yape: ${CONFIG.yapeNumber} · Titular: ${CONFIG.yapeHolder}`)
-    );
-    $("payAppointment").addEventListener("click", () =>
-      copyText(CONFIG.yapeNumber, `Yape: ${CONFIG.yapeNumber} · Titular: ${CONFIG.yapeHolder}`)
-    );
+    $("payContent").addEventListener("click", () => abrirYape(CONFIG.contentPrice, "Contenido"));
+    $("payAppointment").addEventListener("click", () => abrirYape(CONFIG.appointmentDeposit, "Adelanto de cita"));
     $("validateCode").addEventListener("click", validateCode);
 
     document.querySelectorAll("[data-close]").forEach(button => {
