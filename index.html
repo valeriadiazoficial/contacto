@@ -246,39 +246,90 @@ body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-
 
 /* Fotos de galería: mostrar la cara (encuadre desde arriba) */
 .demo-tile img{object-position:50% 0%}
+
+/* Evita que algo se salga del borde y encoja la página */
+html,body{max-width:100%;overflow-x:hidden}
+.drawer{visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+.drawer.open{visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.page,.recommendations,.recommend-panel,.reviews-grid{max-width:100%}
+.recommendations{overflow-x:clip}
+
+/* ===== VISTA PREVIA: nuevos elementos ===== */
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-6px 0 16px}
+.badge{padding:6px 12px;border:1px solid #ffffff2a;border-radius:99px;background:#ffffff0f;font-size:.74rem;font-weight:700;color:#efe6f8}
+.badge-live{border-color:#36d99566;color:#7dffc0;background:#36d99518}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:14px 0 0;font-size:.74rem;color:#d8cfe6}
+.urgent{margin:14px 0 0;padding:9px 12px;border:1px solid #f0a6cf55;border-radius:12px;background:#a33d681c;color:#ffd4e7;font-size:.82rem;font-weight:800;text-align:center}
+.sticky-cta{position:fixed;z-index:60;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:52px;border:1px solid #ffffff33;border-radius:16px;background:linear-gradient(120deg,#963c68,#dc75a5);color:#fff;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 0 22px #dc75a577,0 10px 28px #000a;animation:btnBounce 2.4s ease-in-out infinite}
+.activity{bottom:76px}
+.page{padding-bottom:140px}
+
+/* ===== FONDO ===== */
+body{background-attachment:scroll}
+body:before{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:linear-gradient(145deg,rgba(60,34,70,.66),rgba(22,10,30,.72))}
+.section{background:rgba(24,10,32,.62)}
+body{background:linear-gradient(165deg,#1b0820,#2b0f3d 50%,#3a1031)}
+body:before{inset:-25%;background:radial-gradient(circle at 20% 25%,#c05ce666,transparent 38%),radial-gradient(circle at 80% 70%,#ff6fae66,transparent 40%),radial-gradient(circle at 60% 15%,#f5d58a40,transparent 30%);animation:bgDrift 16s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6%,-5%) scale(1.12)}}
+body:after{content:"";position:fixed;left:0;top:0;width:100%;height:200%;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 8% 12%,#ffffffd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 22% 48%,#f5d58ad0 0 1.5px,transparent 2.6px),radial-gradient(circle at 36% 80%,#f0a6cfd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 48% 25%,#ffffffd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 60% 62%,#f5d58ad0 0 1.5px,transparent 2.6px),radial-gradient(circle at 72% 10%,#f0a6cfd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 84% 40%,#ffffffd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 92% 78%,#f5d58ad0 0 1.5px,transparent 2.6px),radial-gradient(circle at 15% 90%,#ffffffa0 0 1.5px,transparent 2.6px),radial-gradient(circle at 55% 92%,#f0a6cfd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 30% 30%,#f5d58a99 0 1.5px,transparent 2.6px),radial-gradient(circle at 78% 55%,#ffffff99 0 1.5px,transparent 2.6px),radial-gradient(circle at 66% 35%,#f0a6cfd0 0 1.5px,transparent 2.6px),radial-gradient(circle at 5% 60%,#f5d58ad0 0 1.5px,transparent 2.6px);background-size:100% 50%;background-repeat:repeat;animation:sparkUp 30s linear infinite;will-change:transform}
+@keyframes sparkUp{to{transform:translateY(-50%)}}
+
+/* ===== Botones principales: WhatsApp/Telegram solo brillan; Contenido VIP/Reservar solo crecen ===== */
+@keyframes btnGrow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes innerGlow{0%,100%{opacity:0}50%{opacity:1}}
+.actions .btn-green,.actions .btn-blue{animation:none}
+.actions .btn-green:after,.actions .btn-blue:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 24px 2px #ffffffaa;opacity:0;animation:innerGlow 2s ease-in-out infinite}
+.actions .btn-blue:after{animation-delay:.6s}
+.actions .btn-violet,.actions .btn-pink{animation:btnGrow 2s ease-in-out infinite}
+.actions .btn-pink{animation-delay:1s}
+
+/* ===== Brillitos que suben (visibles sobre la página) ===== */
+body:after{display:none}
+.sparkles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sparkle{position:absolute;bottom:-14px;border-radius:50%;opacity:0;animation:riseUp linear infinite;will-change:transform,opacity}
+@keyframes riseUp{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}10%{opacity:.95}85%{opacity:.8}100%{transform:translate3d(var(--dx,0px),-112vh,0) scale(1.1);opacity:0}}
+
+/* Brillitos POR DEBAJO de botones y tarjetas */
+.sparkles{z-index:0}
+.page{position:relative;z-index:1}
+.card{background:linear-gradient(145deg,rgba(60,34,70,.55),rgba(22,10,30,.62))}
+.section{background:rgba(24,10,32,.48)}
 </style>
 </head>
 <body>
 <audio id="backgroundAudio" loop preload="none"><source src="musica-fondo.mp3" type="audio/mpeg"></audio>
 <main class="page">
   <header class="topbar">
-    <div class="brand"><span class="live-dot"></span> Perfil exclusivo</div>
+    <div class="brand"><span class="live-dot"></span> Perfil oficial ✔</div>
     <span class="pill">SOLO +18</span>
   </header>
 
   <section class="card hero">
     <div class="avatar"><img src="perfil.jpg" alt="Fotografía de perfil" fetchpriority="high"></div>
     <div class="name-line"><h1>Valeria Díaz</h1><span class="verified" role="img" aria-label="Insignia gráfica"><svg viewBox="0 0 24 24"><path fill="#168cf0" d="M12 1.5 14.7 3l3.1-.1 1.2 2.8 2.7 1.5-.5 3.1 1.5 2.7-2.1 2.3-.5 3.1-3 .7-2.1 2.3-3-.9-3 .9-2.1-2.3-3-.7-.5-3.1L1.3 13l1.5-2.7-.5-3.1L5 5.7l1.2-2.8 3.1.1z"/><path fill="#fff" d="m10.2 15.9-3.1-3.1 1.4-1.4 1.7 1.7 5-5 1.4 1.4z"/></svg></span></div>
-    <p class="subtitle">Creadora independiente · Lima, Perú</p>
+    <p class="subtitle">Modelo independiente · Miraflores</p>
+    <div class="badges"><span class="badge badge-live">● Disponible hoy</span></div>
     <p class="intro">Un encanto difícil de olvidar… descubre un poquito más de mí. ✨</p>
     <div class="actions">
-      <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20vi%20tu%20perfil%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" data-music>WhatsApp ↗</a>
-      <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer" data-music>Telegram ↗</a>
-      <button class="btn btn-violet" id="openCatalog" type="button">Ver contenido ✦</button>
-      <button class="btn btn-pink" id="openAppointment" type="button">Separar cita</button>
+      <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20vi%20tu%20perfil%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" data-music>WhatsApp 💬</a>
+      <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer" data-music>Telegram ✈️</a>
+      <button class="btn btn-violet" id="openCatalog" type="button">Contenido VIP 🔥</button>
+      <button class="btn btn-pink" id="openAppointment" type="button">Reservar mi cita 💋</button>
     </div>
     <p class="location">📍 Calle Schell 152, Miraflores (frente al Parque Kennedy)</p>
+    <div class="trust"><span>✔ Fotos reales</span><span>✔ Atención discreta</span><span>✔ Ubicación céntrica</span></div>
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>Galería de demostración</h2><p>Fotografías públicas · 9 imágenes</p></div>
+    <div class="section-head"><h2>Mis fotos 📸</h2><p>Toca una foto para verla en grande ✨</p></div>
     <div class="gallery-grid" id="demoGrid"></div>
-    <p class="note">Estas imágenes son la muestra pública del perfil. Selecciona «Ver contenido» para consultar el catálogo privado.</p>
+    <p class="note">Esta es una muestra de mis fotos. Entra a «Contenido VIP 🔥» para ver mucho más.</p>
   </section>
 
   <section class="recommendations" aria-label="Recomendaciones y reseñas">
     <button class="recommend-toggle" id="toggleRecommendations" type="button" aria-expanded="false" aria-controls="recommendPanel">
-      <span>✦ Recomendaciones</span><span id="recommendChevron">＋</span>
+      <span>✦ Lo que dicen de mí 💬</span><span id="recommendChevron">＋</span>
     </button>
     <div class="recommend-panel" id="recommendPanel" aria-hidden="true">
       <p class="recommend-intro">Opiniones y referencias compartidas. Se irán mostrando progresivamente y quedarán visibles mientras navegas por esta sección.</p>
@@ -309,20 +360,20 @@ body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-
 </main>
 
 <div class="activity" aria-live="polite">
-  <span class="pulse"></span><span><strong id="activityCount">58</strong> actividad estimada</span><small>· demostración</small>
+  <span class="pulse"></span><span><strong>Disponible ahora</strong></span>
 </div>
 
 <div class="backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="catalogDrawer" aria-hidden="true">
-  <div class="drawer-head"><h2>Contenido privado</h2><button class="close" id="closeCatalog" aria-label="Cerrar">×</button></div>
+  <div class="drawer-head"><h2>Zona VIP 🔒</h2><button class="close" id="closeCatalog" aria-label="Cerrar">×</button></div>
   <div class="promo-card" aria-label="Promoción de contenido privado">
-    <p class="promo-kicker">✦ Black Friday · Edición especial</p>
-    <p class="promo-copy">ʜᴏʟᴀ ᴍɪ ʀᴇʏ, ᴘᴏʀ ʙʟᴀᴄᴋ ꜰʀɪᴅᴀʏ ᴛᴇ ᴛᴇɴɢᴏ ᴀʟɢᴏ ʙɪᴇɴ ʀɪᴄᴏ 🍑🔥
+    <p class="promo-kicker">✦ Promo de Navidad · Edición especial</p>
+    <p class="promo-copy">ʜᴏʟᴀ ᴍɪ ʀᴇʏ, ᴘᴏʀ ɴᴀᴠɪᴅᴀᴅ ᴛᴇ ᴛᴇɴɢᴏ ᴀʟɢᴏ ʙɪᴇɴ ʀɪᴄᴏ 🍑🔥
 
 ꜰᴏᴛᴏꜱ ʏ ᴠɪᴅᴇᴏꜱ ʙɪᴇɴ ᴄᴀʟɪᴇɴᴛᴇꜱ
 ᴀᴜᴅɪᴏꜱ ɢᴇᴍɪᴅᴏꜱ + ᴄʜᴀᴛ ʜᴏᴛ
 ᴠɪᴅᴇᴏʟʟᴀᴍᴀᴅᴀ ʏ ꜱᴀʟᴜᴅᴏꜱ ᴘᴇʀꜱᴏɴᴀʟɪᴢᴀᴅᴏꜱ ᴄᴏɴ ᴛᴜ ɴᴏᴍʙʀᴇ</p>
-    <span class="promo-price">BLACK FRIDAY · S/ 25</span>
+    <span class="promo-price">NAVIDAD · S/ 25</span>
     <p class="note" style="position:relative;z-index:1;margin:10px 0 0;color:#f2d9e8">ᴅɪꜱᴘᴏɴɪʙʟᴇ ᴘᴏʀ ᴛɪᴇᴍᴘᴏ ʟɪᴍɪᴛᴀᴅᴏ 🔥</p>
   </div>
   <p class="note">Elige una muestra para consultar los detalles del contenido privado.</p>
@@ -344,7 +395,7 @@ body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-
 
 <div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
  <div class="modal">
-  <div class="modal-head"><h2 id="appointmentTitle">Separar cita · Información</h2><button class="close" data-close="appointmentModal" aria-label="Cerrar">×</button></div>
+  <div class="modal-head"><h2 id="appointmentTitle">Reservar mi cita 💋</h2><button class="close" data-close="appointmentModal" aria-label="Cerrar">×</button></div>
   <div class="modal-copy">
    <p>Hola bebé ✨ Tengo 21 años y soy privada A1 🥂 Cuento con departamento propio frente al Parque Kennedy, Miraflores 📍 y también realizo salidas a domicilio.</p>
    <ul class="service-list">
@@ -354,9 +405,10 @@ body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-
    </ul>
    <p><strong>Reserva:</strong> se solicita un adelanto de S/ 50 por Yape. El saldo restante se coordina al confirmar la disponibilidad.</p>
   </div>
+  <p class="urgent">🔥 Cupos limitados hoy</p>
   <label class="agreement-row"><input type="checkbox" id="appointmentAgreement"><span>Confirmo que soy mayor de edad y deseo continuar con la solicitud de cita.</span></label>
   <div class="modal-actions">
-   <button class="btn btn-violet" type="button" id="continueBooking" disabled>Continuar y elegir horario</button>
+   <button class="btn btn-violet" type="button" id="continueBooking" disabled>Elegir mi horario</button>
    <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20quisiera%20consultar%20disponibilidad%20para%20separar%20una%20cita." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
    <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer">Escribir por Telegram ↗</a>
   </div>
@@ -399,6 +451,8 @@ body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-
   <img class="lightbox-image" id="fullImage" src="" alt="Fotografía ampliada">
  </div>
 </div>
+
+<button class="sticky-cta" id="stickyBook" type="button">Reservar ahora 💋</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -474,7 +528,7 @@ function renderPrivate(){
   const img=document.createElement("img");img.src=src;img.alt=`Muestra privada difuminada ${i+1}`;img.loading="lazy";
   img.onerror=()=>{tile.style.display="none";};
   const lock=document.createElement("span");lock.className="lock";
-  lock.innerHTML="<b>🔒</b><span>Consultar contenido</span>";
+  lock.innerHTML="<b>🔒</b><span>Desbloquear</span>";
   tile.append(img,lock);
   tile.addEventListener("click",()=>openContent(src,i+1));
   grid.appendChild(tile);
@@ -483,7 +537,7 @@ function renderPrivate(){
 function openContent(src,index){
  selectedContent=src;$("contentImage").src=src;
  $("contentMedia").style.setProperty("--photo-bg",`url("${src}")`);
- $("contentDescription").textContent="Contenido privado de Black Friday · S/ 25. Consulta los detalles del paquete y la disponibilidad antes de realizar el pago. 🔥";
+ $("contentDescription").textContent="Contenido VIP de Navidad · S/ 25. Consulta los detalles del paquete y la disponibilidad antes de realizar el pago. 🔥";
  $("contentWhatsApp").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola, quisiera consultar por el contenido privado ${index} y confirmar los detalles.`)}`;
  openModal("contentModal");
 }
@@ -626,8 +680,9 @@ function updateActivity(){
  activity=Math.max(31,Math.min(126,activity));
  $("activityCount").textContent=activity;
 }
-setInterval(updateActivity,5200);
 
+
+$("stickyBook").addEventListener("click",()=>$("openAppointment").click());
 $("toggleRecommendations").addEventListener("click",()=>{
  const panel=$("recommendPanel"),isOpen=panel.classList.toggle("open");
  $("toggleRecommendations").setAttribute("aria-expanded",String(isOpen));
@@ -640,6 +695,17 @@ $("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".hero,.section,.recommendations").forEach((el,i)=>{
  el.style.animation=`cardEntrance .75s cubic-bezier(.2,.8,.2,1) ${i*110}ms both`;
 });
+(function(){
+ const box=document.createElement("div");box.className="sparkles";box.setAttribute("aria-hidden","true");
+ const colors=["#ffffff","#f5d58a","#f0a6cf"];
+ for(let i=0;i<26;i++){
+  const s=document.createElement("span");s.className="sparkle";
+  const size=3+Math.random()*5,c=colors[i%3];
+  s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;background:${c};box-shadow:0 0 ${(size*2.5).toFixed(1)}px ${(size/2).toFixed(1)}px ${c}aa;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s`;
+  box.appendChild(s);
+ }
+ document.body.appendChild(box);
+})();
 renderDemo();renderPrivate();
 </script>
 </body>
