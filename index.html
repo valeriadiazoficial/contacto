@@ -211,6 +211,41 @@ h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;margin:0;background:l
 .promo-price{animation:priceBeat 1.8s ease-in-out infinite,softPulse 2.8s infinite}
 .recommend-toggle{animation:softPulse 2.2s ease-in-out infinite,btnBounce 3.2s ease-in-out infinite}
 .pill{animation:softPulse 2.4s ease-in-out infinite}
+
+/* ===== OPTIMIZACIÓN (menos lag, mismos efectos) ===== */
+body{background-attachment:scroll}
+body:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(ellipse at 12% 8%,#7953ba55,transparent 42%),radial-gradient(ellipse at 90% 75%,#9b467044,transparent 40%),#07060de6}
+.card,.section,.activity,.drawer,.toast,.tile-label{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:linear-gradient(145deg,rgba(43,35,59,.9),rgba(13,12,22,.92))}
+.section{background:rgba(15,13,24,.85)}
+.activity{background:#171322f2}
+.drawer{background:#15111ff7}
+
+@keyframes dot{50%{opacity:.4}}
+@keyframes shineFast{0%,40%{transform:skewX(-22deg) translateX(0)}100%{transform:skewX(-22deg) translateX(480%)}}
+@keyframes tilePop{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes tileSweep{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.live-dot,.activity .pulse{animation:dot 1.8s infinite;box-shadow:0 0 10px #62e6a5}
+.intro,.modal-copy,.section-head h2{animation:none}
+
+.btn-green{animation:btnBounce 2.4s ease-in-out infinite;box-shadow:0 0 18px #27dc8a66,0 9px 26px #0006}
+.btn-blue{animation:btnBounce 2.4s ease-in-out .3s infinite;box-shadow:0 0 18px #36b9ed66,0 9px 26px #0006}
+.btn-violet{animation:btnBounce 2.4s ease-in-out .6s infinite;box-shadow:0 0 18px #aa75df77,0 9px 26px #0006}
+.btn-pink{animation:btnBounce 2.4s ease-in-out .9s infinite;box-shadow:0 0 18px #dc75a577,0 9px 26px #0006}
+.btn-yape{animation:btnBounce 2.8s ease-in-out infinite;box-shadow:0 0 18px #aa75df77,0 9px 26px #0006}
+.btn:disabled{animation:none}
+
+.avatar{animation:avatarBeat 3s ease-in-out infinite;box-shadow:0 0 34px #b48aff88}
+.demo-tile,.private-tile{animation:tilePop 3.6s ease-in-out infinite}
+.private-tile:nth-child(even){animation-delay:-1.8s}
+.demo-tile:after,.private-tile:after,.promo-card:after{background:linear-gradient(110deg,transparent 25%,#ffffff2e 48%,transparent 70%);transform:translateX(-100%);animation:tileSweep 4.5s ease-in-out infinite}
+.promo-price{animation:priceBeat 1.8s ease-in-out infinite}
+.recommend-toggle{animation:btnBounce 3.2s ease-in-out infinite}
+.pill{animation:none}
+
+/* Fotos de galería: mostrar la cara (encuadre desde arriba) */
+.demo-tile img{object-position:50% 0%}
 </style>
 </head>
 <body>
@@ -232,7 +267,7 @@ h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;margin:0;background:l
       <button class="btn btn-violet" id="openCatalog" type="button">Ver contenido ✦</button>
       <button class="btn btn-pink" id="openAppointment" type="button">Separar cita</button>
     </div>
-    <p class="location">📍 Miraflores · Lima, Perú</p>
+    <p class="location">📍 Calle Schell 152, Miraflores (frente al Parque Kennedy)</p>
   </section>
 
   <section class="section">
@@ -322,7 +357,6 @@ h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;margin:0;background:l
   <label class="agreement-row"><input type="checkbox" id="appointmentAgreement"><span>Confirmo que soy mayor de edad y deseo continuar con la solicitud de cita.</span></label>
   <div class="modal-actions">
    <button class="btn btn-violet" type="button" id="continueBooking" disabled>Continuar y elegir horario</button>
-   <button class="btn btn-dark" type="button" id="payAppointment">Pagar adelanto · S/ 50 con Yape</button>
    <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20quisiera%20consultar%20disponibilidad%20para%20separar%20una%20cita." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
    <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer">Escribir por Telegram ↗</a>
   </div>
@@ -572,7 +606,6 @@ function updateBookingSummary(){
  $(id).addEventListener("input",updateBookingSummary);
 });
 $("copyYapeBooking").addEventListener("click",openYape);
-$("payAppointment").addEventListener("click",openYape);
 $("sendBookingWhatsApp").addEventListener("click",event=>{
  if(!$("bookingDate").value||!$("bookingTime").value){
   event.preventDefault();showToast("Completa la fecha y la hora antes de continuar.");return;
