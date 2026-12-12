@@ -182,7 +182,35 @@ h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;margin:0;background:l
  .section-head p{text-align:left}
  .activity{left:10px;bottom:10px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* ===== MOVIMIENTO LLAMATIVO ===== */
+@keyframes btnBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.04)}55%{transform:translateY(0) scale(.98)}75%{transform:translateY(-3px) scale(1.02)}}
+@keyframes shineFast{0%,40%{left:-75%}100%{left:150%}}
+@keyframes tilePop{0%,100%{transform:scale(1);box-shadow:0 8px 20px #0005}50%{transform:scale(1.045);box-shadow:0 0 26px #b48aff88,0 8px 20px #0005}}
+@keyframes avatarBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes priceBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes lockBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+.btn{will-change:transform}
+.btn:before{animation:shineFast 2.2s ease-in-out infinite;background:linear-gradient(90deg,transparent,#ffffffaa,transparent)}
+.btn-green{animation:btnBounce 2.4s ease-in-out infinite,pulseGreen 1.8s infinite}
+.btn-blue{animation:btnBounce 2.4s ease-in-out .3s infinite,pulseBlue 1.8s infinite}
+.btn-violet{animation:btnBounce 2.4s ease-in-out .6s infinite,pulseViolet 1.8s infinite}
+.btn-pink{animation:btnBounce 2.4s ease-in-out .9s infinite,pulsePink 1.8s infinite}
+.btn-dark,.btn-yape,.btn-proof{animation:btnBounce 2.8s ease-in-out infinite}
+.btn:disabled{animation:none}
+
+.avatar{animation:glow 2.2s ease-in-out infinite,avatarBeat 3s ease-in-out infinite}
+.demo-tile{animation:tilePop 3.6s ease-in-out infinite}
+.demo-tile:nth-child(2n){animation-delay:-.8s}
+.demo-tile:nth-child(3n){animation-delay:-1.6s}
+.demo-tile:nth-child(5n){animation-delay:-2.4s}
+.demo-tile:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff30 48%,transparent 70%);background-size:220% 100%;animation:tileShine 4s ease-in-out infinite}
+.private-tile{animation:tileFloat 3s ease-in-out infinite,tilePop 3.6s ease-in-out infinite}
+.lock b{display:inline-block;animation:lockBeat 1.6s ease-in-out infinite}
+.promo-price{animation:priceBeat 1.8s ease-in-out infinite,softPulse 2.8s infinite}
+.recommend-toggle{animation:softPulse 2.2s ease-in-out infinite,btnBounce 3.2s ease-in-out infinite}
+.pill{animation:softPulse 2.4s ease-in-out infinite}
 </style>
 </head>
 <body>
