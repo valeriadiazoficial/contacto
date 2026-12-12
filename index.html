@@ -1,846 +1,385 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090910">
-  <title>Valeria Díaz | Perfil exclusivo</title>
-
-  <meta property="og:title" content="Valeria Díaz | Perfil exclusivo">
-  <meta property="og:description" content="Lima · Miraflores. Conoce el perfil, consulta disponibilidad y comunícate por un canal privado.">
-  <meta property="og:image" content="https://valeriadiazoficial.github.io/contacto/diseno.jpg">
-  <meta property="og:image:alt" content="Perfil de Valeria Díaz">
-  <meta property="og:url" content="https://valeriadiazoficial.github.io/contacto">
-  <meta property="og:type" content="website">
-
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090910;
-      --panel: rgba(20, 20, 30, .56);
-      --panel-strong: rgba(15, 15, 23, .72);
-      --line: rgba(255,255,255,.13);
-      --text: #f7f5fb;
-      --muted: #b9b5c7;
-      --violet: #a78bfa;
-      --pink: #f0a6cf;
-      --green: #20c878;
-      --blue: #249bd2;
-      --gold: #f5d58a;
-      --shadow: 0 24px 70px rgba(0,0,0,.48);
-    }
-
-    * { box-sizing: border-box; }
-    html { min-height: 100%; scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg) url("diseno.jpg") center / cover fixed no-repeat;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(103,72,164,.28), transparent 42%),
-        radial-gradient(ellipse at 90% 80%, rgba(92,49,91,.20), transparent 42%),
-        rgba(5,5,10,.76);
-      backdrop-filter: blur(13px);
-      -webkit-backdrop-filter: blur(13px);
-    }
-    button, a { font: inherit; }
-    button { color: inherit; }
-    a { -webkit-tap-highlight-color: transparent; }
-    .page {
-      width: min(100% - 32px, 1060px);
-      margin: 0 auto;
-      padding: 28px 0 70px;
-    }
-    .topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 auto 18px;
-      max-width: 760px;
-      color: #d9d0ee;
-      font-size: .76rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .topline-label { display:flex; align-items:center; gap:10px; }
-    .live-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #b89aff; box-shadow: 0 0 14px #a78bfa;
-      animation: dotPulse 2.4s ease-in-out infinite;
-    }
-    .age-pill {
-      border: 1px solid rgba(240,166,207,.4);
-      color: #f5c6df;
-      border-radius: 999px;
-      padding: 7px 12px;
-      letter-spacing: .08em;
-      white-space: nowrap;
-    }
-    .profile-card {
-      position: relative;
-      isolation: isolate;
-      width: min(100%, 760px);
-      margin: 0 auto;
-      padding: clamp(24px, 5vw, 44px);
-      overflow: hidden;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgba(35,32,48,.62), rgba(17,17,26,.58));
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      animation: cardIn .75s cubic-bezier(.2,.8,.2,1) both;
-    }
-    .profile-card::before {
-      content:"";
-      position:absolute; inset:-1px;
-      z-index:-1; pointer-events:none;
-      background: radial-gradient(circle at 50% 0%, rgba(167,139,250,.19), transparent 48%);
-    }
-    .avatar-ring {
-      width: 124px; height: 124px;
-      margin: 0 auto 18px;
-      padding: 4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e7c7ee, #9273cb 48%, #f4c7dc);
-      box-shadow: 0 0 0 7px rgba(255,255,255,.035), 0 12px 35px rgba(0,0,0,.42);
-    }
-    .avatar-ring img {
-      display:block; width:100%; height:100%;
-      object-fit:cover; border-radius:50%;
-      border: 2px solid rgba(15,15,22,.9);
-    }
-    .name-row {
-      display:flex; align-items:center; justify-content:center;
-      gap:8px; margin-bottom:7px;
-    }
-    h1 { margin:0; font-size:clamp(1.8rem, 5vw, 2.55rem); letter-spacing:-.055em; }
-    .verified-badge {
-      display:inline-flex; width:22px; height:22px; flex:0 0 22px;
-      filter: drop-shadow(0 2px 5px rgba(0,0,0,.4));
-    }
-    .verified-badge svg { width:100%; height:100%; }
-    .subtitle { color:var(--muted); margin:0 0 20px; font-size:clamp(.96rem, 2.5vw, 1.12rem); }
-    .intro {
-      max-width:570px; margin:0 auto 26px;
-      color:#e9e5f0; line-height:1.75;
-      font-size:clamp(.96rem, 2.5vw, 1.08rem);
-    }
-    .button-stack { display:grid; gap:12px; max-width:510px; margin:0 auto; }
-    .action {
-      position:relative; isolation:isolate; overflow:hidden;
-      display:flex; align-items:center; justify-content:center; gap:10px;
-      min-height:54px; padding:14px 18px;
-      border-radius:16px; border:1px solid rgba(255,255,255,.13);
-      color:#fff; text-decoration:none; font-weight:750;
-      box-shadow:0 9px 24px rgba(0,0,0,.25);
-      transition:transform .22s ease, filter .22s ease, box-shadow .22s ease;
-      animation: softPulse 3.8s ease-in-out infinite;
-    }
-    .action::after {
-      content:""; position:absolute; inset:0 auto 0 -70%; width:42%;
-      z-index:-1; transform:skewX(-22deg);
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
-      animation: shine 5s ease-in-out infinite;
-    }
-    .action:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 14px 30px rgba(0,0,0,.34); }
-    .action:active { transform:scale(.975); }
-    .whatsapp { background:linear-gradient(135deg,#1dbd70,#20d17b); color:#061b11; }
-    .telegram { background:linear-gradient(135deg,#168bc3,#32a9df); }
-    .secondary { background:linear-gradient(145deg,#25252b 0%,#09090d 48%,#1d1d24 100%); border:1px solid rgba(255,255,255,.28); color:#fff; box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -8px 18px rgba(0,0,0,.35); }
-    .appointment { background:linear-gradient(135deg,#9d315f,#c44e7d); }
-    .secondary::before { content:""; position:absolute; inset:1px; border-radius:inherit; pointer-events:none; background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(255,255,255,.06)); }
-    .avatar-ring { animation:avatarGlow 3.6s ease-in-out infinite; }
-    .profile-card { animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both, cardFloat 8s ease-in-out 1s infinite; }
-    .profile-card::after { content:""; position:absolute; inset:-45% auto -45% -70%; width:38%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent); animation:cardShimmer 9s ease-in-out infinite; }
-    .verified-badge { filter:drop-shadow(0 0 7px rgba(22,140,240,.55)); }
-    .verified-badge svg path:first-child { fill:#168cf0; }
-    .location-line { margin:22px 0 0; color:#e6dff0; font-size:.92rem; }
-    .section {
-      width:min(100%, 900px); margin:30px auto 0;
-      border:1px solid var(--line); border-radius:22px;
-      background:rgba(13,13,21,.46); box-shadow:0 15px 45px rgba(0,0,0,.22);
-      padding:20px;
-      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-    }
-    .section-heading {
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      margin-bottom:14px;
-    }
-    .section-heading h2 { margin:0; font-size:1.2rem; letter-spacing:-.025em; }
-    .section-heading p { margin:0; color:var(--muted); font-size:.85rem; text-align:right; }
-    .preview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-    .preview {
-      position:relative; overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.15);
-      border-radius:15px; aspect-ratio:4/5; background:#17151f; cursor:pointer;
-    }
-    .preview img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease,filter .35s ease; }
-    .preview:hover img { transform:scale(1.045); }
-    .preview.is-locked img { filter:blur(7px) brightness(.72); transform:scale(1.08); }
-    .lock-label {
-      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-      padding:8px 11px; border:1px solid rgba(255,255,255,.22);
-      border-radius:999px; background:rgba(10,10,15,.72); color:#fff;
-      font-size:.75rem; font-weight:700; white-space:nowrap;
-    }
-    .review-note { color:#c6c0d1; font-size:.8rem; line-height:1.5; margin:13px 2px 0; }
-    .footer { text-align:center; color:rgba(255,255,255,.55); font-size:.78rem; padding:28px 0 0; }
-
-    /* Aviso compacto: no cubre el centro ni las imágenes */
-    .review-toast {
-      position:fixed; z-index:80; right:18px; bottom:18px;
-      width:min(340px, calc(100vw - 28px));
-      display:grid; grid-template-columns:42px 1fr; gap:11px;
-      padding:12px 14px; border-radius:17px;
-      border:1px solid rgba(255,255,255,.17);
-      background:rgba(19,18,27,.72); box-shadow:0 14px 42px rgba(0,0,0,.5);
-      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-      opacity:0; transform:translateY(14px) scale(.98); pointer-events:none;
-      transition:opacity .35s ease, transform .35s ease;
-    }
-    .review-toast.show { opacity:1; transform:translateY(0) scale(1); }
-    .review-toast img { width:42px; height:42px; border-radius:50%; object-fit:cover; border:1px solid rgba(255,255,255,.2); }
-    .review-head { display:flex; justify-content:space-between; gap:8px; margin:1px 0 4px; }
-    .review-name { font-size:.78rem; font-weight:750; color:#fff; }
-    .review-time { font-size:.68rem; color:#aaa4b7; white-space:nowrap; }
-    .review-text { font-size:.78rem; color:#eeeaf4; line-height:1.4; }
-    .review-stars { margin-top:3px; color:#f3d58a; font-size:.72rem; letter-spacing:.08em; }
-
-    .drawer-backdrop, .modal-backdrop {
-      position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.7);
-      opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease;
-    }
-    .drawer-backdrop.open, .modal-backdrop.open { opacity:1; visibility:visible; }
-    .drawer {
-      position:fixed; z-index:110; top:0; right:0; height:100dvh;
-      width:min(440px,100%); display:flex; flex-direction:column;
-      background:rgba(15,14,22,.82); border-left:1px solid var(--line);
-      backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
-      box-shadow:-20px 0 60px rgba(0,0,0,.45);
-      transform:translateX(102%); transition:transform .32s cubic-bezier(.2,.8,.2,1);
-    }
-    .drawer.open { transform:translateX(0); }
-    .drawer-head { display:flex; justify-content:space-between; align-items:center; padding:19px 20px; border-bottom:1px solid var(--line); }
-    .drawer-head h2 { margin:0; font-size:1.08rem; }
-    .close {
-      width:38px; height:38px; border:1px solid var(--line); border-radius:50%;
-      background:rgba(255,255,255,.09); cursor:pointer; font-size:1.1rem;
-    }
-    .drawer-grid { padding:15px; overflow:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .modal-backdrop { z-index:150; display:flex; align-items:center; justify-content:center; padding:18px; }
-    .modal {
-      position:relative; width:min(100%,440px); max-height:min(92dvh,850px); overflow:auto;
-      padding:22px; border-radius:23px; border:1px solid rgba(255,255,255,.18);
-      background:linear-gradient(145deg,rgba(43,38,58,.78),rgba(13,13,20,.76));
-      box-shadow:0 25px 80px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.10);
-      backdrop-filter:blur(26px) saturate(145%); -webkit-backdrop-filter:blur(26px) saturate(145%);
-      transform:translateY(28px) scale(.94); opacity:.72;
-      transition:transform .42s cubic-bezier(.18,.89,.32,1.28), opacity .32s ease;
-    }
-    .modal-backdrop.open .modal { transform:translateY(0) scale(1); opacity:1; }
-    .modal .close { position:sticky; float:right; top:0; margin:-7px -7px 5px 8px; }
-    .modal h2 { margin:5px 0 13px; font-size:1.18rem; text-align:center; color:var(--gold); }
-    .modal-copy { color:#eeeaf4; line-height:1.6; font-size:.92rem; }
-    .modal-image-wrap { position:relative; clear:both; margin:4px 0 14px; overflow:hidden; border-radius:15px; background:#08080d; }
-    .modal-image { display:block; width:100%; max-height:42vh; object-fit:contain; }
-    .modal-image.locked { filter:blur(8px) brightness(.72); transform:scale(1.04); }
-    .modal-lock {
-      position:absolute; inset:0; display:grid; place-content:center; gap:8px; text-align:center;
-      background:rgba(25,10,18,.22); font-size:1.8rem; pointer-events:none;
-    }
-    .modal-lock span { font-size:.78rem; font-weight:750; background:rgba(0,0,0,.65); padding:7px 12px; border-radius:99px; }
-    .notice { padding:10px 12px; margin:12px 0; border:1px solid rgba(248,113,113,.3); border-radius:12px; background:rgba(127,29,29,.2); color:#fecaca; font-size:.8rem; line-height:1.45; }
-    .service-list { list-style:none; margin:12px 0; padding:0; color:#f5f1fa; font-size:.88rem; line-height:1.85; }
-    .price { padding-top:12px; margin-top:12px; border-top:1px solid var(--line); text-align:center; color:#63e6a0; font-weight:800; }
-    .modal-actions { display:grid; gap:10px; margin-top:14px; }
-    .modal-actions .action { min-height:49px; font-size:.9rem; }
-    .booking-form { display:grid; gap:11px; margin-top:15px; }
-    .booking-form label { display:grid; gap:6px; color:#dcd6e7; font-size:.82rem; font-weight:700; }
-    .booking-form input, .booking-form select { width:100%; min-height:45px; padding:10px 12px; border:1px solid rgba(255,255,255,.17); border-radius:11px; background:#0d0c13; color:#fff; font:inherit; }
-    .agreement-row { display:flex; align-items:flex-start; gap:10px; margin:15px 0 4px; color:#e8e2ef; font-size:.86rem; line-height:1.45; }
-    .agreement-row input { margin-top:3px; accent-color:#168cf0; }
-    .invoice { margin-top:14px; padding:16px; border:1px solid rgba(255,255,255,.17); border-radius:15px; background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(0,0,0,.24)); }
-    .invoice-title { display:flex; justify-content:space-between; gap:8px; align-items:center; padding-bottom:10px; border-bottom:1px dashed rgba(255,255,255,.2); font-weight:800; }
-    .invoice-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; color:#ddd7e6; font-size:.86rem; }
-    .invoice-row strong { color:#fff; text-align:right; }
-    .invoice-total { border-top:1px solid rgba(255,255,255,.18); margin-top:5px; padding-top:12px; }
-    .invoice-total strong { color:#6be6a2; font-size:1.08rem; }
-    .file-help { color:#bdb5ca; font-size:.76rem; line-height:1.45; margin:3px 0 0; }
-    .code-row { display:flex; gap:8px; margin-top:10px; }
-    .code-row input {
-      min-width:0; flex:1; padding:11px 12px; border-radius:11px;
-      border:1px solid var(--line); background:#0d0c13; color:#fff;
-    }
-    .code-row button { border:1px solid var(--line); border-radius:11px; background:#4b3b67; padding:0 14px; cursor:pointer; font-weight:700; }
-    .toast {
-      position:fixed; z-index:300; top:18px; left:50%; transform:translate(-50%,-18px);
-      opacity:0; pointer-events:none; padding:11px 16px; border-radius:99px;
-      border:1px solid rgba(255,255,255,.2); background:rgba(20,19,27,.97);
-      color:#fff; font-size:.83rem; box-shadow:0 10px 30px rgba(0,0,0,.45);
-      transition:opacity .25s ease,transform .25s ease;
-      width:max-content; max-width:calc(100vw - 28px); text-align:center;
-    }
-    .toast.show { opacity:1; transform:translate(-50%,0); }
-    .location-photo { display:block; width:100%; max-height:48vh; object-fit:contain; border-radius:14px; border:1px solid var(--line); }
-    .muted { color:var(--muted); }
-
-    @keyframes cardIn { from {opacity:0;transform:translateY(16px)} to {opacity:1;transform:translateY(0)} }
-    @keyframes dotPulse { 50% {opacity:.5;box-shadow:0 0 5px #a78bfa} }
-    @keyframes softPulse { 0%,100% {box-shadow:0 9px 24px rgba(0,0,0,.25)} 50% {box-shadow:0 11px 29px rgba(167,139,250,.14),0 9px 24px rgba(0,0,0,.25)} }
-    @keyframes shine { 0%,65% {left:-70%} 100% {left:140%} }
-    @keyframes avatarGlow { 0%,100% { box-shadow:0 0 0 6px rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.42),0 0 13px rgba(167,139,250,.28) } 50% { box-shadow:0 0 0 7px rgba(255,255,255,.06),0 12px 36px rgba(0,0,0,.48),0 0 25px rgba(167,139,250,.58) } }
-    @keyframes cardFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-3px) } }
-    @keyframes cardShimmer { 0%,72% { left:-70% } 100% { left:145% } }
-    @keyframes actionFloat { 0%,100% { transform:translateY(0) } 45% { transform:translateY(-2px) } 65% { transform:translateY(1px) } }
-    @keyframes actionGlow { 0%,100% { box-shadow:0 8px 22px rgba(0,0,0,.30),0 0 0 rgba(167,139,250,0) } 50% { box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 20px rgba(167,139,250,.24) } }
-    @keyframes modalAura { 0%,100% { box-shadow:0 25px 80px rgba(0,0,0,.62),0 0 18px rgba(167,139,250,.08),inset 0 1px 0 rgba(255,255,255,.10) } 50% { box-shadow:0 28px 88px rgba(0,0,0,.66),0 0 32px rgba(167,139,250,.20),inset 0 1px 0 rgba(255,255,255,.15) } }
-    @keyframes avatarRingShine { 0%,100% { filter:brightness(1) } 50% { filter:brightness(1.22) } }
-    .action { animation:softPulse 3.8s ease-in-out infinite, actionFloat 5.2s ease-in-out infinite, actionGlow 4.6s ease-in-out infinite; }
-    .modal { animation:modalAura 5.5s ease-in-out infinite; }
-    .avatar-ring { animation:avatarGlow 3.6s ease-in-out infinite, avatarRingShine 4.2s ease-in-out infinite; }
-    .profile-card { background:linear-gradient(145deg,rgba(35,32,48,.58),rgba(17,17,26,.54)); }
-    .section { background:rgba(13,13,21,.40); }
-
-    @media (max-width:640px) {
-      .page { width:min(100% - 24px, 560px); padding:18px 0 54px; }
-      .topline { font-size:.65rem; letter-spacing:.14em; margin-bottom:13px; }
-      .profile-card { border-radius:25px; padding:25px 18px; }
-      .avatar-ring { width:112px; height:112px; }
-      .section { padding:15px; margin-top:20px; }
-      .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      .review-toast { right:12px; bottom:12px; width:min(320px,calc(100vw - 24px)); }
-    }
-    @media (max-width:380px) {
-      .topline { letter-spacing:.09em; }
-      .age-pill { padding:6px 9px; }
-      .profile-card { padding:22px 14px; }
-      .action { min-height:50px; }
-    }
-    @media (min-width:900px) {
-      .page { padding-top:42px; }
-      .profile-card { padding:42px 48px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090811">
+<title>Valeria Díaz | Perfil exclusivo</title>
+<meta name="description" content="Perfil, galería de demostración y canales de contacto de Valeria Díaz.">
+<meta property="og:title" content="Valeria Díaz | Perfil exclusivo">
+<meta property="og:description" content="Galería de demostración, información y contacto privado.">
+<meta property="og:image" content="https://valeriadiazoficial.github.io/contacto/diseno.jpg">
+<style>
+:root{
+  color-scheme:dark;--bg:#090811;--panel:rgba(24,20,36,.66);--panel2:rgba(15,13,24,.78);
+  --line:rgba(255,255,255,.13);--text:#fbf8ff;--muted:#bdb5ca;--violet:#a78bfa;
+  --pink:#f0a6cf;--gold:#f5d58a;--green:#36d995;--shadow:0 24px 70px #0009;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:#090811 url("diseno.jpg") center/cover fixed no-repeat;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(ellipse at 12% 8%,#7953ba55,transparent 42%),
+ radial-gradient(ellipse at 90% 75%,#9b467044,transparent 40%),#07060dd9;
+ backdrop-filter:blur(14px)}
+button,a,input,select,textarea{font:inherit}
+button{color:inherit}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.page{width:min(100% - 28px,1080px);margin:auto;padding:24px 0 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 18px;max-width:920px}
+.brand{display:flex;align-items:center;gap:10px;color:#e9defb;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#62e6a5;box-shadow:0 0 14px #62e6a5;animation:dot 1.8s infinite}
+.pill{border:1px solid #f0a6cf66;color:#f6c8df;padding:7px 12px;border-radius:99px;font-size:.72rem;letter-spacing:.1em}
+.card{position:relative;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(43,35,59,.70),rgba(13,12,22,.72));box-shadow:var(--shadow),inset 0 1px #ffffff18;backdrop-filter:blur(18px);overflow:hidden}
+.hero{max-width:820px;margin:auto;text-align:center;padding:clamp(24px,5vw,48px)}
+.hero:before,.section:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,#b99aff22,transparent 48%)}
+.avatar{width:120px;height:120px;margin:0 auto 18px;padding:4px;border-radius:50%;background:linear-gradient(135deg,#f4c6df,#9473d2,#f5d58a);box-shadow:0 0 28px #b48aff55;animation:glow 3.5s ease-in-out infinite}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #171321}
+h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 18px}
+.intro{max-width:620px;margin:0 auto 24px;color:#e8e1f0;line-height:1.75}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:13px 17px;border:1px solid #ffffff22;border-radius:15px;color:white;font-weight:800;cursor:pointer;box-shadow:0 9px 26px #0006;transition:transform .2s,filter .2s}
+.btn:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 -75%;width:45%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:shine 4.5s ease-in-out infinite}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.13)}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(120deg,#15985b,#28d88b);color:#071b12;animation:pulseGreen 2.8s infinite}
+.btn-blue{background:linear-gradient(120deg,#0876aa,#36b9ed);animation:pulseBlue 3s infinite}
+.btn-violet{background:linear-gradient(120deg,#6845a4,#aa75df);animation:pulseViolet 3.2s infinite}
+.btn-dark{background:linear-gradient(145deg,#34303e,#111019 65%);border-color:#ffffff40}
+.btn-pink{background:linear-gradient(120deg,#963c68,#dc75a5);animation:pulsePink 3s infinite}
+.location{margin:22px 0 0;color:#e8dff3;font-size:.9rem}
+.section{position:relative;margin:26px auto 0;padding:22px;border:1px solid var(--line);border-radius:23px;background:rgba(15,13,24,.66);backdrop-filter:blur(16px);box-shadow:0 18px 48px #0005;overflow:hidden}
+.section-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}
+.section-head h2{margin:0;font-size:1.25rem;letter-spacing:-.03em}
+.section-head p{margin:0;color:var(--muted);font-size:.78rem;text-align:right}
+.gallery-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{position:relative;overflow:hidden;border:1px solid #ffffff22;border-radius:15px;background:#191522;aspect-ratio:1/1;box-shadow:0 8px 20px #0005}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s,filter .4s}
+.tile:hover img{transform:scale(1.07)}
+.tile-label{position:absolute;left:8px;bottom:8px;padding:6px 9px;border:1px solid #ffffff30;border-radius:99px;background:#090811bb;font-size:.68rem;backdrop-filter:blur(8px)}
+.private-tile{cursor:pointer}
+.private-tile img{filter:blur(7px) brightness(.68);transform:scale(1.08)}
+.private-tile:hover img{filter:blur(5px) brightness(.82);transform:scale(1.13)}
+.lock{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:7px;text-shadow:0 2px 10px #000;font-weight:800}
+.lock b{font-size:1.7rem}
+.lock span{font-size:.75rem}
+.note{color:#bcb4c9;font-size:.78rem;line-height:1.55;margin:13px 2px 0}
+.activity{position:fixed;z-index:50;left:14px;bottom:15px;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #ffffff25;border-radius:99px;background:#171322dc;box-shadow:0 10px 35px #0009;backdrop-filter:blur(14px);font-size:.75rem}
+.activity .pulse{width:8px;height:8px;background:#66e6a8;border-radius:50%;box-shadow:0 0 12px #66e6a8;animation:dot 1.4s infinite}
+.activity strong{font-variant-numeric:tabular-nums;color:#fff}
+.activity small{color:#bcb4c9;font-size:.65rem}
+.reviews-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review{border:1px solid #ffffff18;border-radius:16px;background:#ffffff08;padding:14px;min-width:0}
+.review-top{display:flex;align-items:center;gap:10px}
+.review-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#30283d;border:1px solid #ffffff30}
+.review-name{font-weight:800;font-size:.87rem}
+.review-date{color:#aaa1b8;font-size:.68rem;margin-top:3px}
+.stars{color:var(--gold);letter-spacing:.12em;margin:9px 0 5px}
+.review-text{color:#e8e1ef;font-size:.83rem;line-height:1.55;overflow-wrap:anywhere}
+.review-photo{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:10px}
+.review-form{position:relative;display:grid;gap:11px;margin-top:17px;padding:16px;border:1px solid #ffffff1b;border-radius:16px;background:#ffffff07}
+.field{display:grid;gap:6px;color:#ddd5e9;font-size:.8rem;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #ffffff24;border-radius:11px;background:#100e18;color:#fff}
+.field textarea{min-height:82px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rating-input{display:flex;gap:5px;flex-direction:row-reverse;justify-content:flex-end}
+.rating-input input{position:absolute;opacity:0;pointer-events:none}
+.rating-input label{font-size:1.7rem;color:#645b70;cursor:pointer}
+.rating-input label:hover,.rating-input label:hover~label,.rating-input input:checked~label{color:var(--gold)}
+.footer{text-align:center;color:#92899f;font-size:.74rem;padding:28px 0 0}
+.backdrop{position:fixed;inset:0;z-index:100;background:#000b;opacity:0;visibility:hidden;transition:.25s}
+.backdrop.open{opacity:1;visibility:visible}
+.drawer{position:fixed;z-index:110;right:0;top:0;height:100dvh;width:min(470px,100%);padding:18px;background:#15111fee;border-left:1px solid var(--line);backdrop-filter:blur(24px);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.drawer-head h2{font-size:1.15rem;margin:0}
+.close{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff2c;background:#ffffff12;color:white;font-size:1.3rem;cursor:pointer}
+.modal-backdrop{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:16px;background:#000c;opacity:0;visibility:hidden;transition:.25s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal{width:min(100%,470px);max-height:92dvh;overflow:auto;padding:22px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(145deg,#30263fef,#100e18f5);box-shadow:0 25px 80px #000c;transform:translateY(18px) scale(.97);transition:.3s}
+.modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal h2{margin:0;font-size:1.15rem;color:var(--gold)}
+.modal-copy{color:#e6deed;line-height:1.6;font-size:.9rem}
+.modal-actions{display:grid;gap:10px;margin-top:15px}
+.modal-image{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:13px;background:#090811;margin-top:13px;filter:blur(7px)}
+.modal-note{padding:11px;border:1px solid #f0a6cf44;border-radius:12px;background:#a33d681c;color:#f4d5e4;font-size:.8rem;line-height:1.5}
+.toast{position:fixed;z-index:300;top:16px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid #ffffff30;border-radius:99px;background:#211b2b;color:white;box-shadow:0 10px 30px #0009;font-size:.82rem;transition:.25s;width:max-content;max-width:calc(100vw - 28px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes dot{50%{opacity:.4;box-shadow:0 0 3px #66e6a8}}
+@keyframes glow{50%{box-shadow:0 0 38px #b48aff99}}
+@keyframes shine{0%,65%{left:-75%}100%{left:140%}}
+@keyframes pulseGreen{50%{box-shadow:0 0 22px #27dc8a77,0 9px 26px #0006}}
+@keyframes pulseBlue{50%{box-shadow:0 0 22px #36b9ed77,0 9px 26px #0006}}
+@keyframes pulseViolet{50%{box-shadow:0 0 24px #aa75df88,0 9px 26px #0006}}
+@keyframes pulsePink{50%{box-shadow:0 0 24px #dc75a588,0 9px 26px #0006}}
+@media(max-width:620px){
+ .page{width:min(100% - 22px,560px);padding-top:15px}
+ .hero{padding:25px 17px;border-radius:23px}
+ .avatar{width:108px;height:108px}
+ .actions{gap:9px}
+ .btn{min-height:50px;padding:11px 9px;font-size:.86rem}
+ .section{padding:15px;margin-top:19px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .reviews-grid{grid-template-columns:1fr}
+ .section-head{align-items:start;flex-direction:column}
+ .section-head p{text-align:left}
+ .activity{left:10px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <audio id="backgroundAudio" loop preload="none">
-    <source src="musica-fondo.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="notifSound" preload="none">
-    <source src="notificacion.mp3" type="audio/mpeg">
-  </audio>
+<audio id="backgroundAudio" loop preload="none"><source src="musica-fondo.mp3" type="audio/mpeg"></audio>
+<main class="page">
+  <header class="topbar">
+    <div class="brand"><span class="live-dot"></span> Perfil exclusivo</div>
+    <span class="pill">SOLO +18</span>
+  </header>
 
-  <main class="page">
-    <div class="topline">
-      <div class="topline-label"><span class="live-dot"></span><span>Perfil exclusivo</span></div>
-      <span class="age-pill">SOLO +18</span>
+  <section class="card hero">
+    <div class="avatar"><img src="perfil.jpg" alt="Fotografía de perfil" fetchpriority="high"></div>
+    <h1>Valeria Díaz</h1>
+    <p class="subtitle">Creadora independiente · Lima, Perú</p>
+    <p class="intro">Conoce mi perfil, revisa la galería de demostración y escríbeme para consultar información y disponibilidad. La comunicación y cualquier acuerdo deben ser claros, voluntarios y respetuosos.</p>
+    <div class="actions">
+      <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20vi%20tu%20perfil%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" data-music>WhatsApp ↗</a>
+      <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer" data-music>Telegram ↗</a>
+      <button class="btn btn-violet" id="openCatalog" type="button">Ver contenido ✦</button>
+      <button class="btn btn-pink" id="openAppointment" type="button">Consultar / coordinar</button>
     </div>
+    <p class="location">📍 Miraflores · Lima, Perú</p>
+  </section>
 
-    <section class="profile-card" aria-labelledby="profileName">
-      <div class="avatar-ring">
-        <img src="perfil.jpg" alt="Fotografía de perfil" decoding="async" fetchpriority="high">
-      </div>
-      <div class="name-row">
-        <h1 id="profileName">Valeria Díaz</h1>
-        <span class="verified-badge" title="Insignia gráfica del perfil" aria-label="Insignia">
-          <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
-            <path fill="#168cf0" d="M12 1.5 14.7 3l3.1-.1 1.2 2.8 2.7 1.5-.5 3.1 1.5 2.7-2.1 2.3-.5 3.1-3 .7-2.1 2.3-3-.9-3 .9-2.1-2.3-3-.7-.5-3.1L1.3 13l1.5-2.7-.5-3.1L5 5.7l1.2-2.8 3.1.1z"/>
-            <path fill="#fff" d="m10.2 15.9-3.1-3.1 1.4-1.4 1.7 1.7 5-5 1.4 1.4z"/>
-          </svg>
-        </span>
-      </div>
-      <p class="subtitle">Creadora independiente · Lima, Perú</p>
-      <p class="intro">Servicio privado a domicilio y contenido personalizado. Escríbeme para consultar mi disponibilidad, conocer las opciones y coordinar los detalles por un canal privado.</p>
+  <section class="section">
+    <div class="section-head"><h2>Galería de demostración</h2><p>Fotografías públicas · 9 imágenes</p></div>
+    <div class="gallery-grid" id="demoGrid"></div>
+    <p class="note">Estas imágenes son la muestra pública del perfil. Selecciona «Ver contenido» para consultar el catálogo privado.</p>
+  </section>
 
-      <div class="button-stack">
-        <a class="action whatsapp" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20vi%20tu%20perfil%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" data-music>
-          <span>WhatsApp</span>
-        </a>
-        <a class="action telegram" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer" data-music>
-          <span>Telegram</span>
-        </a>
-        <button class="action secondary" type="button" id="openCatalog">Ver galería 📸</button>
-        <button class="action appointment" type="button" id="openAppointment">Servicio / separar cita ✦</button>
+  <section class="section">
+    <div class="section-head"><h2>Opiniones y calificaciones</h2><p>Reseñas enviadas por visitantes</p></div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+    <form class="review-form" id="reviewForm">
+      <h3 style="margin:0;font-size:1rem">Deja tu opinión</h3>
+      <div class="form-row">
+        <label class="field">Nombre o alias<input id="reviewName" maxlength="35" required placeholder="Tu nombre o alias"></label>
+        <div class="field"><span>Tu calificación</span>
+          <div class="rating-input" aria-label="Selecciona una calificación">
+            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 estrellas">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 estrellas">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 estrellas">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 estrellas">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 estrella">★</label>
+          </div>
+        </div>
       </div>
-      <p class="location-line">📍 Miraflores · Frente al Parque Kennedy</p>
-    </section>
+      <label class="field">Tu comentario<textarea id="reviewText" maxlength="400" required placeholder="Escribe una opinión respetuosa y honesta..."></textarea></label>
+      <label class="field">Foto referencial (opcional)<input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="btn btn-violet" type="submit">Enviar reseña</button>
+      <p class="note" style="margin:0">La reseña se guarda únicamente en este navegador como demostración. Para que aparezca públicamente a todos los visitantes se necesita conectar una base de datos y moderación.</p>
+    </form>
+  </section>
 
-    <section class="section" aria-labelledby="galleryTitle">
-      <div class="section-heading">
-        <h2 id="galleryTitle">Galería</h2>
-        <p>Vista previa · Selecciona una foto</p>
-      </div>
-      <div class="preview-grid" id="previewGrid" aria-label="Vista previa de la galería"></div>
-      <p class="review-note">Las vistas previas del catálogo pueden estar protegidas. Consulta las condiciones antes de realizar un pago.</p>
-    </section>
+  <footer class="footer">© <span id="year"></span> Valeria Díaz · Perfil y canales de contacto</footer>
+</main>
 
-    <footer class="footer">© <span id="year"></span> · Perfil y canales de contacto</footer>
-  </main>
+<div class="activity" aria-live="polite">
+  <span class="pulse"></span><span><strong id="activityCount">58</strong> actividad estimada</span><small>· demostración</small>
+</div>
 
-  <aside class="review-toast" id="reviewToast" aria-live="polite" aria-atomic="true">
-    <img id="reviewAvatar" src="cliente1.jpg" alt="" loading="lazy" decoding="async">
-    <div>
-      <div class="review-head">
-        <span class="review-name" id="reviewName">Opinión de cliente</span>
-        <span class="review-time">hace un momento</span>
-      </div>
-      <div class="review-text" id="reviewText"></div>
-      <div class="review-stars" aria-label="Cinco estrellas">★★★★★</div>
-    </div>
-  </aside>
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="catalogDrawer" aria-hidden="true">
+  <div class="drawer-head"><h2>Contenido privado</h2><button class="close" id="closeCatalog" aria-label="Cerrar">×</button></div>
+  <p class="note">Muestras difuminadas del catálogo. Toca una para consultar información y el proceso de acceso.</p>
+  <div class="gallery-grid" id="privateGrid"></div>
+</aside>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="catalogDrawer" aria-label="Galería de contenido" aria-hidden="true">
-    <div class="drawer-head">
-      <h2>Galería privada</h2>
-      <button class="close" type="button" id="closeCatalog" aria-label="Cerrar galería">×</button>
-    </div>
-    <div class="drawer-grid" id="catalogGrid"></div>
-  </aside>
-
-  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
-    <div class="modal">
-      <button class="close" type="button" data-close="photoModal" aria-label="Cerrar">×</button>
-      <h2 id="photoModalTitle">Vista de galería</h2>
-      <div class="modal-image-wrap">
-        <img class="modal-image" id="modalImage" src="" alt="Vista previa seleccionada">
-        <div class="modal-lock" id="modalLock" hidden>🔒<span>Vista protegida</span></div>
-      </div>
-      <div class="notice" id="lockedNotice">Para solicitar acceso, consulta primero las condiciones y confirma el pago por el canal indicado.</div>
-      <div class="code-row" id="unlockCodeBox">
-        <input id="unlockCodeInput" type="text" placeholder="Código de aprobación" autocomplete="off" aria-label="Código de aprobación">
-        <button type="button" id="validateCode">Activar</button>
-      </div>
-      <div class="modal-copy">El acceso se confirma después de revisar el comprobante. No compartas códigos ni datos personales con terceros.</div>
-      <div class="modal-actions">
-        <button class="action" style="background:#742284" type="button" id="payContent">Abrir Yape · Pago S/ 35</button>
-        <a class="action whatsapp" id="photoWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
-      </div>
-    </div>
+<div class="modal-backdrop" id="contentModal" role="dialog" aria-modal="true" aria-labelledby="contentTitle">
+ <div class="modal">
+  <div class="modal-head"><h2 id="contentTitle">Contenido privado</h2><button class="close" data-close="contentModal" aria-label="Cerrar">×</button></div>
+  <img class="modal-image" id="contentImage" src="" alt="Muestra difuminada de contenido">
+  <p class="modal-copy" id="contentDescription">Esta es una muestra difuminada del catálogo. Consulta por el canal privado las condiciones y disponibilidad.</p>
+  <div class="modal-note">El archivo mostrado es la versión difuminada que está subida al repositorio. Un pago no puede convertirla en una fotografía original; la entrega de cualquier contenido debe coordinarse y verificarse por separado.</div>
+  <div class="modal-actions">
+    <button class="btn btn-violet" id="yapeContent" type="button">Abrir Yape · S/ 35</button>
+    <a class="btn btn-green" id="contentWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
   </div>
+ </div>
+</div>
 
-  <div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
-    <div class="modal">
-      <button class="close" type="button" data-close="appointmentModal" aria-label="Cerrar">×</button>
-      <h2 id="appointmentTitle">Servicio privado · Información</h2>
-      <div class="modal-copy">
-        <p>Hola bebé ✨ Tengo 21 años y soy privada A1 🥂 Cuento con departamento propio frente al Parque Kennedy, Miraflores 📍 y también realizo salidas a domicilio.</p>
-        <ul class="service-list">
-          <li>• 30 min: <strong>S/ 90</strong> ⏱️</li>
-          <li>• 1 hora: <strong>S/ 160</strong> 💸</li>
-          <li>• Detalles del servicio: se coordinan de forma privada y consensuada al consultar disponibilidad.</li>
-        </ul>
-        <p><strong>Reserva:</strong> para solicitar una cita se indica un adelanto de S/ 50. El saldo restante se paga en persona al momento de la cita, una vez confirmadas las condiciones.</p>
-      </div>
-      <label class="agreement-row"><input type="checkbox" id="appointmentAgreement"><span>Estoy de acuerdo, deseo agendar mi cita.</span></label>
-      <div class="modal-actions">
-        <button class="action secondary" type="button" id="continueBooking" disabled>Estoy de acuerdo · Continuar</button>
-        <button class="action" style="background:#742284" type="button" id="payAppointment">Abrir Yape · Adelanto S/ 50</button>
-        <button class="action secondary" type="button" id="showLocation">Ver información de ubicación 📍</button>
-      </div>
-    </div>
+<div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
+ <div class="modal">
+  <div class="modal-head"><h2 id="appointmentTitle">Información y coordinación</h2><button class="close" data-close="appointmentModal" aria-label="Cerrar">×</button></div>
+  <p class="modal-copy">Escríbeme para consultar disponibilidad, resolver dudas y coordinar los detalles de forma clara y respetuosa. Cualquier encuentro o acuerdo debe ser voluntario y consensuado.</p>
+  <div class="modal-actions">
+   <a class="btn btn-green" href="https://wa.me/51999894839?text=Hola%20Valeria%2C%20quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
+   <a class="btn btn-blue" href="https://t.me/valerydia" target="_blank" rel="noopener noreferrer">Escribir por Telegram ↗</a>
   </div>
+ </div>
+</div>
 
-  <div class="modal-backdrop" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
-    <div class="modal">
-      <button class="close" type="button" data-close="paymentModal" aria-label="Cerrar">×</button>
-      <h2 id="paymentTitle">Resumen de reserva</h2>
-      <p class="modal-copy">Completa el horario solicitado. La reserva queda pendiente hasta confirmar disponibilidad y verificar el adelanto.</p>
-      <form class="booking-form" id="bookingForm">
-        <label>Duración
-          <select id="bookingDuration" required>
-            <option value="30">30 minutos · S/ 90</option>
-            <option value="60">1 hora · S/ 160</option>
-          </select>
-        </label>
-        <label>Fecha solicitada
-          <input id="bookingDate" type="date" required>
-        </label>
-        <label>Hora solicitada
-          <input id="bookingTime" type="time" required>
-        </label>
-      </form>
-      <div class="invoice" aria-live="polite">
-        <div class="invoice-title"><span>DETALLE DE RESERVA</span><span>PREVIA</span></div>
-        <div class="invoice-row"><span>Servicio</span><strong id="invoiceService">30 minutos</strong></div>
-        <div class="invoice-row"><span>Importe total</span><strong id="invoiceTotal">S/ 90.00</strong></div>
-        <div class="invoice-row"><span>Adelanto para solicitar</span><strong>S/ 50.00</strong></div>
-        <div class="invoice-row"><span>Saldo restante en persona</span><strong id="invoiceBalance">S/ 40.00</strong></div>
-        <div class="invoice-row invoice-total"><span>Pago inicial por Yape</span><strong>S/ 50.00</strong></div>
-      </div>
-      <div class="modal-actions">
-        <button class="action" style="background:#742284" type="button" id="copyYapeBooking">Abrir Yape · Adelanto S/ 50</button>
-        <a class="action whatsapp" id="sendBookingWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Enviar datos y comprobante por WhatsApp</a>
-      </div>
-      <p class="file-help">Al abrir WhatsApp, adjunta manualmente la captura o foto de tu comprobante. Este formulario no puede adjuntar archivos automáticamente. Este resumen es informativo, no una factura tributaria ni confirmación de reserva.</p>
-    </div>
-  </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="modal-backdrop" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
-    <div class="modal">
-      <button class="close" type="button" data-close="locationModal" aria-label="Cerrar">×</button>
-      <h2 id="locationTitle">Información de ubicación</h2>
-      <p class="modal-copy">Miraflores, Lima. La dirección exacta y las indicaciones se coordinan directamente por el canal privado una vez confirmada la disponibilidad.</p>
-      <img class="location-photo" src="edificio-ubicacion.jpg" alt="Fotografía referencial del edificio" loading="lazy" decoding="async">
-      <div class="modal-actions">
-        <a class="action secondary" href="https://maps.app.goo.gl/pWJL7cBooKyj38WN9" target="_blank" rel="noopener noreferrer">Abrir mapa 📍</a>
-      </div>
-    </div>
-  </div>
+<script>
+"use strict";
 
-  <div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+// ARCHIVOS ACTUALES DE GITHUB: no cambiar estos nombres salvo que renombres los archivos.
+const demoPhotos = [
+ "fotogaleria1.png","fotogaleria2.png","fotogaleria3.png",
+ "fotogaleria4.png","fotogaleria5.png","fotogaleria6.png",
+ "fotogaleria7.png","fotogaleria8.png","fotogaleria9.png"
+];
+const contentPhotos = [
+ "fotodifuminada1.jpg","fotodifuminada2.jpg","fotodifuminada3.jpg",
+ "fotodifuminada4.jpg","fotodifuminada5.jpg","fotodifuminada6.jpg",
+ "fotodifuminada7.jpg"
+];
 
-  <script>
-    "use strict";
+const CONFIG = {
+ whatsapp:"51999894839",
+ yapeNumber:"918168248",
+ contentPrice:35,
+ reviewsKey:"valeria_local_reviews_v1"
+};
+const $ = id => document.getElementById(id);
+let selectedContent = "";
+let toastTimer;
 
-    // Mantén estas rutas junto a los archivos originales del proyecto.
-    const CONFIG = Object.freeze({
-      whatsapp: "51999894839",
-      telegram: "https://t.me/valerydia",
-      yapeNumber: "918168248",
-      yapeHolder: "Yazmin",
-      contentPrice: 35,
-      appointmentDeposit: 50,
-      // Este código es solo una barrera visual en el navegador, NO seguridad real.
-      // Para proteger archivos de verdad se necesita validar el pago en un servidor.
-      approvalCode: "VIP35",
-      storageKey: "valeria_vip_unlocked_photos"
-    });
+function showToast(message){
+ const el=$("toast"); el.textContent=message; el.classList.add("show");
+ clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),3000);
+}
+function openModal(id){$(id).classList.add("open");document.body.style.overflow="hidden";}
+function closeModal(id){
+ $(id).classList.remove("open");
+ if(!document.querySelector(".modal-backdrop.open") && !$("catalogDrawer").classList.contains("open")) document.body.style.overflow="";
+}
+function openCatalog(){
+ $("catalogDrawer").classList.add("open");$("drawerBackdrop").classList.add("open");
+ $("catalogDrawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";playMusic();
+}
+function closeCatalog(){
+ $("catalogDrawer").classList.remove("open");$("drawerBackdrop").classList.remove("open");
+ $("catalogDrawer").setAttribute("aria-hidden","true");
+ if(!document.querySelector(".modal-backdrop.open"))document.body.style.overflow="";
+}
+function playMusic(){
+ const audio=$("backgroundAudio");if(!audio||!audio.paused)return;
+ audio.volume=.2;audio.play().catch(()=>{});
+}
+function renderDemo(){
+ const grid=$("demoGrid");grid.replaceChildren();
+ demoPhotos.forEach((src,i)=>{
+  const tile=document.createElement("div");tile.className="tile";
+  const img=document.createElement("img");img.src=src;img.alt=`Fotografía pública ${i+1}`;img.loading="lazy";
+  img.onerror=()=>{tile.style.display="none";};
+  tile.appendChild(img);
+  const label=document.createElement("span");label.className="tile-label";label.textContent=`Galería ${i+1}`;
+  tile.appendChild(label);grid.appendChild(tile);
+ });
+}
+function renderPrivate(){
+ const grid=$("privateGrid");grid.replaceChildren();
+ contentPhotos.forEach((src,i)=>{
+  const tile=document.createElement("button");tile.type="button";tile.className="tile private-tile";
+  tile.setAttribute("aria-label",`Ver opciones de contenido ${i+1}`);
+  const img=document.createElement("img");img.src=src;img.alt=`Muestra privada difuminada ${i+1}`;img.loading="lazy";
+  img.onerror=()=>{tile.style.display="none";};
+  const lock=document.createElement("span");lock.className="lock";
+  lock.innerHTML="<b>🔒</b><span>Consultar contenido</span>";
+  tile.append(img,lock);
+  tile.addEventListener("click",()=>openContent(src,i+1));
+  grid.appendChild(tile);
+ });
+}
+function openContent(src,index){
+ selectedContent=src;$("contentImage").src=src;
+ $("contentDescription").textContent=`Muestra difuminada ${index} de ${contentPhotos.length}. Consulta las condiciones antes de realizar cualquier pago.`;
+ $("contentWhatsApp").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Valeria, quisiera consultar por la muestra privada ${index} y conocer las condiciones.`)}`;
+ openModal("contentModal");
+}
+function openYape(){
+ try{
+  const area=document.createElement("textarea");area.value=CONFIG.yapeNumber;
+  area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();
+  document.execCommand("copy");area.remove();
+ }catch(e){}
+ showToast(`Número Yape ${CONFIG.yapeNumber} copiado. Abre Yape y verifica destinatario e importe antes de pagar.`);
+ // Intenta abrir la aplicación Android; si no está instalada, el navegador puede no ejecutar el intent.
+ if(/Android/i.test(navigator.userAgent)){
+  window.location.href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bcp.innovacxion.yapeapp;end";
+ }
+}
+function readReviews(){
+ try{const v=JSON.parse(localStorage.getItem(CONFIG.reviewsKey)||"[]");return Array.isArray(v)?v:[];}
+ catch(e){return [];}
+}
+function renderReviews(){
+ const grid=$("reviewsGrid");grid.replaceChildren();
+ const reviews=readReviews();
+ if(!reviews.length){
+  const empty=document.createElement("p");empty.className="note";
+  empty.textContent="Todavía no hay reseñas publicadas en este navegador. Puedes dejar la primera opinión.";
+  grid.appendChild(empty);return;
+ }
+ reviews.slice().reverse().forEach(r=>{
+  const card=document.createElement("article");card.className="review";
+  const top=document.createElement("div");top.className="review-top";
+  if(r.photo){const img=document.createElement("img");img.className="review-avatar";img.src=r.photo;img.alt="Foto referencial de quien reseña";top.appendChild(img);}
+  else{const avatar=document.createElement("div");avatar.className="review-avatar";avatar.style.display="grid";avatar.style.placeItems="center";avatar.textContent="✦";top.appendChild(avatar);}
+  const meta=document.createElement("div");const name=document.createElement("div");name.className="review-name";name.textContent=r.name;
+  const date=document.createElement("div");date.className="review-date";date.textContent=r.date;
+  meta.append(name,date);top.appendChild(meta);
+  const stars=document.createElement("div");stars.className="stars";stars.textContent="★".repeat(r.rating)+"☆".repeat(5-r.rating);
+  const text=document.createElement("p");text.className="review-text";text.textContent=r.text;
+  card.append(top,stars,text);if(r.photo){const photo=document.createElement("img");photo.className="review-photo";photo.src=r.photo;photo.alt="Fotografía referencial adjunta";card.appendChild(photo);}
+  grid.appendChild(card);
+ });
+}
+$("reviewForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const name=$("reviewName").value.trim(),text=$("reviewText").value.trim();
+ const rating=Number(document.querySelector('input[name="rating"]:checked')?.value||0);
+ const file=$("reviewPhoto").files[0];
+ if(!name||!text||rating<1||rating>5){showToast("Completa tu nombre, comentario y calificación.");return;}
+ if(text.length>400){showToast("El comentario es demasiado largo.");return;}
+ let photo="";
+ if(file){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>900000){showToast("Usa JPG, PNG o WEBP de hasta 900 KB.");return;}
+  photo=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>resolve("");reader.readAsDataURL(file);});
+ }
+ const reviews=readReviews();
+ reviews.push({name,text,rating,photo,date:new Date().toLocaleDateString("es-PE")});
+ try{localStorage.setItem(CONFIG.reviewsKey,JSON.stringify(reviews));}
+ catch(e){showToast("No se pudo guardar. Prueba sin foto o con una imagen más pequeña.");return;}
+ event.target.reset();renderReviews();
+ showToast("Reseña guardada en este navegador. ¡Gracias!");
+});
+$("openCatalog").addEventListener("click",openCatalog);
+$("closeCatalog").addEventListener("click",closeCatalog);
+$("drawerBackdrop").addEventListener("click",closeCatalog);
+$("openAppointment").addEventListener("click",()=>openModal("appointmentModal"));
+$("yapeContent").addEventListener("click",openYape);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal(backdrop.id);}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCatalog();document.querySelectorAll(".modal-backdrop.open").forEach(m=>closeModal(m.id));}});
+document.querySelectorAll("[data-music]").forEach(a=>a.addEventListener("click",playMusic));
 
-    const photos = ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg"];
+// Contador fluctuante solo decorativo: no representa conexiones ni visitantes medidos.
+let activity=58;
+function updateActivity(){
+ activity+=Math.floor(Math.random()*7)-3;
+ activity=Math.max(31,Math.min(126,activity));
+ $("activityCount").textContent=activity;
+}
+setInterval(updateActivity,5200);
 
-    // Conserva únicamente reseñas reales, autorizadas y verificables.
-    // Los textos existentes se mantienen como los proporcionaste.
-    const reviews = [
-      { name:"Carlos M.", text:"Deja bien esta lokita, excelente 💯", foto:"cliente1.jpg" },
-      { name:"Luis R.", text:"la firme si es la misma que sale en la foto p", foto:"cliente2.jpg" },
-      { name:"Diego P.", text:"me enamore de ella csmr🔥", foto:"cliente3.jpg" },
-      { name:"Jorge G.", text:"Toda una chica topp y un trato muy agradable, de confianza", foto:"cliente4.jpg" },
-      { name:"Miguel S.", text:"Es muy limpia y huele rico 😋, super recomendada", foto:"cliente5.jpg" },
-      { name:"Alejandro T.", text:"sin rodeos ni engaños, es la misma de las fotos me deja bien 10/10", foto:"cliente6.jpg" },
-      { name:"Fernando L.", text:"excelente servicio y una atención de primera ✨", foto:"cliente7.jpg" },
-      { name:"Gabriel B.", text:"la recomiendo a ojos cerrados, total discreción", foto:"cliente8.jpg" },
-      { name:"Ricardo C.", text:"muy pulida y atenta a cada detalle, un 10/10 💎", foto:"cliente9.jpg" },
-      { name:"Mateo V.", text:"superó mis expectativas, muy buena onda", foto:"cliente10.jpg" },
-      { name:"Daniel Z.", text:"agradable y respetuosa, te hace sentir cómodo de inmediato", foto:"cliente11.jpg" },
-      { name:"Andrés M.", text:"atención rápida y muy segura, totalmente de confianza 🤍", foto:"cliente12.jpg" },
-      { name:"Rodrigo N.", text:"cero problemas gracias pense era estafa jeje", foto:"cliente13.jpg" },
-      { name:"Sebastián R.", text:"te da una seguridad increíble, cumple con todo", foto:"cliente14.jpg" },
-      { name:"Raúl D.", text:"muy buen trato y excelente ubicación", foto:"cliente15.jpg" },
-      { name:"Bruno S.", text:"super recomendada, te da esa confianza al toque 💯", foto:"cliente16.jpg" },
-      { name:"Manuel F.", text:"atención limpia, educada y muy amable, excelente", foto:"cliente17.jpg" },
-      { name:"Enrique P.", text:"todo conforme, deja bien esta lokita, sin duda volveré a escribirle 👑", foto:"cliente18.jpg" }
-    ];
-
-    const $ = (id) => document.getElementById(id);
-    let selectedPhoto = "";
-    let selectedPhotoNumber = 1;
-    let reviewIndex = 0;
-    let reviewTimer = null;
-    let toastTimer = null;
-
-    function readUnlocked() {
-      try {
-        const value = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
-        return Array.isArray(value) ? value.filter(x => photos.includes(x)) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function isUnlocked(src) { return readUnlocked().includes(src); }
-
-    function saveUnlocked(src) {
-      const list = readUnlocked();
-      if (!list.includes(src)) list.push(src);
-      try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(list)); }
-      catch { showToast("No se pudo guardar el acceso en este navegador."); }
-    }
-
-    function showToast(message) {
-      const toast = $("copyToast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
-    }
-
-    function openModal(id) {
-      $(id).classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal(id) {
-      $(id).classList.remove("open");
-      if (!document.querySelector(".modal-backdrop.open") && !$("catalogDrawer").classList.contains("open")) {
-        document.body.style.overflow = "";
-      }
-    }
-
-    function makePhotoCard(src, index, preview = false) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "preview" + (isUnlocked(src) ? "" : " is-locked");
-      button.setAttribute("aria-label", `Abrir muestra ${index + 1}`);
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = `Muestra ${index + 1}`;
-      img.loading = "lazy";
-      img.decoding = "async";
-      button.appendChild(img);
-      if (!isUnlocked(src)) {
-        const label = document.createElement("span");
-        label.className = "lock-label";
-        label.textContent = "🔒 Ver opciones";
-        button.appendChild(label);
-      }
-      button.addEventListener("click", () => openPhoto(src, index + 1));
-      return button;
-    }
-
-    function renderGallery() {
-      const preview = $("previewGrid");
-      const drawer = $("catalogGrid");
-      preview.replaceChildren();
-      drawer.replaceChildren();
-      photos.forEach((src, i) => {
-        preview.appendChild(makePhotoCard(src, i, true));
-        drawer.appendChild(makePhotoCard(src, i));
-      });
-    }
-
-    function openCatalog() {
-      renderGallery();
-      $("catalogDrawer").classList.add("open");
-      $("catalogDrawer").setAttribute("aria-hidden", "false");
-      $("drawerBackdrop").classList.add("open");
-      document.body.style.overflow = "hidden";
-      playMusic();
-    }
-
-    function closeCatalog() {
-      $("catalogDrawer").classList.remove("open");
-      $("catalogDrawer").setAttribute("aria-hidden", "true");
-      $("drawerBackdrop").classList.remove("open");
-      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
-    }
-
-    function openPhoto(src, number) {
-      selectedPhoto = src;
-      selectedPhotoNumber = number;
-      $("modalImage").src = src;
-      $("unlockCodeInput").value = "";
-      updatePhotoState();
-      const message = `Hola Valeria, quiero consultar el acceso a la muestra #${number}. ¿Me confirmas las condiciones y el proceso?`;
-      $("photoWhatsApp").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
-      openModal("photoModal");
-    }
-
-    function updatePhotoState() {
-      const unlocked = isUnlocked(selectedPhoto);
-      $("modalImage").classList.toggle("locked", !unlocked);
-      $("modalLock").hidden = unlocked;
-      $("lockedNotice").hidden = unlocked;
-      $("unlockCodeBox").hidden = unlocked;
-      $("payContent").hidden = unlocked;
-    }
-
-    function validateCode() {
-      const entered = $("unlockCodeInput").value.trim().toUpperCase();
-      if (entered === CONFIG.approvalCode && selectedPhoto) {
-        saveUnlocked(selectedPhoto);
-        renderGallery();
-        updatePhotoState();
-        showToast("Acceso marcado en este dispositivo.");
-      } else {
-        showToast("Código no válido. Consulta por WhatsApp.");
-      }
-    }
-
-    async function copyText(value, successMessage) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(value);
-        } else {
-          const field = document.createElement("textarea");
-          field.value = value;
-          field.setAttribute("readonly", "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          if (!copied) throw new Error("copy failed");
-        }
-        showToast(successMessage);
-      } catch {
-        showToast(`Copia manualmente este número: ${value}`);
-      }
-    }
-
-    // Abre la aplicación instalada en Android. El número queda copiado para pegarlo en Yape.
-    // Yape no publica un enlace web genérico para iniciar una transferencia personal con importe precargado.
-    function abrirYape(monto, concepto) {
-      const numero = CONFIG.yapeNumber;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(numero).catch(() => {});
-        } else {
-          const field = document.createElement("textarea");
-          field.value = numero;
-          field.setAttribute("readonly", "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          document.execCommand("copy");
-          field.remove();
-        }
-      } catch (_) {}
-
-      const esAndroid = /Android/i.test(navigator.userAgent);
-      if (esAndroid) {
-        showToast(`Abriendo Yape. Número ${numero} copiado · ${concepto}: S/ ${monto}`);
-        // Intent explícito al paquete oficial publicado en Google Play; no redirige a Play Store.
-        window.location.href = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bcp.innovacxion.yapeapp;end";
-      } else {
-        showToast(`Número Yape copiado: ${numero}. Abre Yape en tu teléfono para pagar S/ ${monto}.`);
-      }
-    }
-
-    function playMusic() {
-      const audio = $("backgroundAudio");
-      if (!audio || !audio.paused) return;
-      audio.volume = 0.22;
-      audio.play().catch(() => {});
-    }
-
-    function playNotificationSound() {
-      const audio = $("notifSound");
-      if (!audio) return;
-      audio.currentTime = 0;
-      audio.volume = 0.45;
-      audio.play().catch(() => {});
-    }
-
-    function showNextReview() {
-      if (!reviews.length || document.hidden) return;
-      const item = reviews[reviewIndex % reviews.length];
-      $("reviewAvatar").src = item.foto;
-      $("reviewName").textContent = item.name;
-      $("reviewText").textContent = item.text;
-      $("reviewToast").classList.add("show");
-      playNotificationSound();
-      reviewIndex = (reviewIndex + 1) % reviews.length;
-      clearTimeout(reviewTimer);
-      reviewTimer = setTimeout(() => {
-        $("reviewToast").classList.remove("show");
-        reviewTimer = setTimeout(showNextReview, 6500);
-      }, 4200);
-    }
-
-    $("openCatalog").addEventListener("click", openCatalog);
-    $("closeCatalog").addEventListener("click", closeCatalog);
-    $("drawerBackdrop").addEventListener("click", closeCatalog);
-    $("openAppointment").addEventListener("click", () => {
-      $("appointmentAgreement").checked = false;
-      $("continueBooking").disabled = true;
-      openModal("appointmentModal");
-      playMusic();
-    });
-    $("appointmentAgreement").addEventListener("change", (event) => {
-      $("continueBooking").disabled = !event.target.checked;
-    });
-    $("continueBooking").addEventListener("click", () => {
-      if (!$("appointmentAgreement").checked) return;
-      closeModal("appointmentModal");
-      const dateInput = $("bookingDate");
-      const today = new Date();
-      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-      dateInput.min = localDate;
-      if (!dateInput.value) dateInput.value = localDate;
-      updateBookingSummary();
-      openModal("paymentModal");
-    });
-    function updateBookingSummary() {
-      const duration = $("bookingDuration").value;
-      const total = duration === "60" ? 160 : 90;
-      const balance = total - CONFIG.appointmentDeposit;
-      $("invoiceService").textContent = duration === "60" ? "1 hora" : "30 minutos";
-      $("invoiceTotal").textContent = `S/ ${total.toFixed(2)}`;
-      $("invoiceBalance").textContent = `S/ ${balance.toFixed(2)}`;
-      const date = $("bookingDate").value;
-      const time = $("bookingTime").value;
-      const message = `Hola Valeria. Quiero solicitar una reserva.\nDuración: ${duration === "60" ? "1 hora" : "30 minutos"}.\nFecha solicitada: ${date || "Por confirmar"}.\nHora solicitada: ${time || "Por confirmar"}.\nTotal indicado: S/ ${total}.\nAdelanto: S/ 50 por Yape.\nSaldo restante: S/ ${balance}, a pagar en persona.\nAdjunto mi comprobante para que puedas verificarlo y llamarme. ¿Me confirmas disponibilidad, por favor?`;
-      $("sendBookingWhatsApp").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
-    }
-    ["bookingDuration", "bookingDate", "bookingTime"].forEach(id => {
-      $(id).addEventListener("change", updateBookingSummary);
-      $(id).addEventListener("input", updateBookingSummary);
-    });
-    $("copyYapeBooking").addEventListener("click", () => abrirYape(50, "Adelanto de reserva"));
-    $("sendBookingWhatsApp").addEventListener("click", (event) => {
-      const date = $("bookingDate").value;
-      const time = $("bookingTime").value;
-      if (!date || !time) {
-        event.preventDefault();
-        showToast("Completa la fecha y la hora solicitadas antes de continuar.");
-        return;
-      }
-      updateBookingSummary();
-    });
-    $("showLocation").addEventListener("click", () => {
-      closeModal("appointmentModal");
-      openModal("locationModal");
-    });
-    $("payContent").addEventListener("click", () => abrirYape(CONFIG.contentPrice, "Contenido"));
-    $("payAppointment").addEventListener("click", () => abrirYape(CONFIG.appointmentDeposit, "Adelanto de cita"));
-    $("validateCode").addEventListener("click", validateCode);
-
-    document.querySelectorAll("[data-close]").forEach(button => {
-      button.addEventListener("click", () => closeModal(button.dataset.close));
-    });
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", event => {
-        if (event.target === backdrop) closeModal(backdrop.id);
-      });
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeCatalog();
-        document.querySelectorAll(".modal-backdrop.open").forEach(modal => closeModal(modal.id));
-      }
-    });
-    document.querySelectorAll("[data-music]").forEach(link => link.addEventListener("click", playMusic));
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        clearTimeout(reviewTimer);
-        $("reviewToast").classList.remove("show");
-      } else {
-        reviewTimer = setTimeout(showNextReview, 2500);
-      }
-    });
-
-    $("year").textContent = new Date().getFullYear();
-    renderGallery();
-    reviewTimer = setTimeout(showNextReview, 4500);
-  </script>
+$("year").textContent=new Date().getFullYear();
+renderDemo();renderPrivate();renderReviews();
+</script>
 </body>
 </html>
