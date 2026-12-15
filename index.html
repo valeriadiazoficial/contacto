@@ -505,7 +505,7 @@ function closeCatalog(){
 }  
 function playMusic(){  
  const audio=$("backgroundAudio");if(!audio||!audio.paused)return;  
- audio.volume=​0.8;audio.play().catch(()=>{});  
+ audio.volume=.2;audio.play().catch(()=>{});  
 }  
 function hasVerifiedAge(){  
  try{return localStorage.getItem(CONFIG.ageVerifiedKey)==="1";}  
