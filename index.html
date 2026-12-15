@@ -298,10 +298,34 @@ body:after{display:none}
 .page{position:relative;z-index:1}
 .card{background:linear-gradient(145deg,rgba(60,34,70,.55),rgba(22,10,30,.62))}
 .section{background:rgba(24,10,32,.48)}
+
+/* ===== AVISO DE MAYORÍA DE EDAD (+18) ===== */
+.age-gate{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,6,13,.93);backdrop-filter:blur(12px)}
+.age-gate.hidden{display:none}
+.age-box{width:min(100%,410px);padding:24px 20px;border:1px solid #f0a6cf55;border-radius:24px;background:linear-gradient(145deg,rgba(60,34,70,.92),rgba(16,13,26,.96));box-shadow:0 24px 70px #000c,0 0 28px #aa75df33;text-align:center}
+.age-badge{display:inline-block;padding:5px 12px;border-radius:99px;border:1px solid #f0a6cf66;background:#a33d6826;color:#ffd4e7;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.age-title{margin:0 0 8px;font-size:1.35rem;color:#fff}
+.age-copy{margin:0 0 18px;color:#e4d9f0;font-size:.9rem;line-height:1.6}
+.age-check{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0a;color:#fbf8ff;font-size:.86rem;font-weight:700;cursor:pointer;margin-bottom:16px;text-align:left}
+.age-check input{width:18px;height:18px;flex:0 0 18px;accent-color:#dc75a5;cursor:pointer}
+.age-error{min-height:18px;margin:0 0 10px;color:#ff9ec7;font-size:.78rem;font-weight:700}
 </style>
 
 </head>  
 <body>  
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+  <div class="age-box">
+    <span class="age-badge">SOLO +18 · ACCESO PRIVADO</span>
+    <h2 class="age-title" id="ageGateTitle">Bienvenido a mi espacio ✨</h2>
+    <p class="age-copy">Este perfil es exclusivo para mayores de edad. Confirma que tienes 18 años o más para entrar y activar el sonido ambiente.</p>
+    <label class="age-check" for="ageConfirmCheck">
+      <input type="checkbox" id="ageConfirmCheck">
+      <span>Confirmo que soy mayor de 18 años</span>
+    </label>
+    <p class="age-error" id="ageGateError" aria-live="polite"></p>
+    <button class="btn btn-pink" id="ageEnterBtn" type="button" style="width:100%">Entrar a la página</button>
+  </div>
+</div>
 <audio id="backgroundAudio" loop preload="none"><source src="musica-fondo.mp3" type="audio/mpeg"></audio>  
 <main class="page">  
   <header class="topbar">  
@@ -454,7 +478,8 @@ const CONFIG = {
  yapeNumber:"918168248",  
  contentPrice:25,  
  appointmentDeposit:50,  
- reviewsKey:"valeria_local_reviews_v1"  
+ reviewsKey:"valeria_local_reviews_v1",  
+ ageVerifiedKey:"valeria_age_verified_18_v1"  
 };  
 const $ = id => document.getElementById(id);  
 let selectedContent = "";  
@@ -481,6 +506,45 @@ function closeCatalog(){
 function playMusic(){  
  const audio=$("backgroundAudio");if(!audio||!audio.paused)return;  
  audio.volume=.2;audio.play().catch(()=>{});  
+}  
+function hasVerifiedAge(){  
+ try{return localStorage.getItem(CONFIG.ageVerifiedKey)==="1";}  
+ catch(e){return false;}  
+}  
+function markAgeVerified(){  
+ try{localStorage.setItem(CONFIG.ageVerifiedKey,"1");}  
+ catch(e){}  
+}  
+function initAgeGate(){  
+ const gate=$("ageGate");  
+ const check=$("ageConfirmCheck");  
+ const btn=$("ageEnterBtn");  
+ const err=$("ageGateError");  
+ if(hasVerifiedAge()){  
+  gate.classList.add("hidden");  
+  document.body.style.overflow="";  
+  playMusic();  
+  document.addEventListener("pointerdown",function resumeOnce(){  
+   playMusic();  
+   document.removeEventListener("pointerdown",resumeOnce);  
+  });  
+  return;  
+ }  
+ document.body.style.overflow="hidden";  
+ btn.addEventListener("click",()=>{  
+  if(!check.checked){  
+   err.textContent="Marca la casilla de mayor de 18 años para entrar.";  
+   return;  
+  }  
+  err.textContent="";  
+  markAgeVerified();  
+  gate.classList.add("hidden");  
+  document.body.style.overflow="";  
+  playMusic();  
+ });  
+ check.addEventListener("change",()=>{  
+  if(check.checked)err.textContent="";  
+ });  
 }  
 function openImageViewer(src){  
  $("fullImage").src=src;  
@@ -684,6 +748,7 @@ document.querySelectorAll(".hero,.section,.recommendations").forEach((el,i)=>{
  }  
  document.body.appendChild(box);  
 })();  
+initAgeGate();
 renderDemo();renderPrivate();  
 </script>  </body>  
 </html>
